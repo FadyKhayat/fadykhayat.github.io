@@ -100,6 +100,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .center p{max-width:58ch;margin:0 auto 1.25rem;color:var(--muted)}
 .svc{margin:0 0 1rem;font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text)!important}
 .svc span{margin:0 .9rem;color:var(--muted)}
+.svc b{font-weight:inherit;white-space:nowrap}
 .sub{margin-bottom:1.5rem;padding:0 var(--pad);text-align:center}
 .sub h2{font-size:clamp(2.5rem,7vw,5rem)}
 
@@ -181,7 +182,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .pic .cta{font-size:.48rem;padding:.2rem .4rem;right:.35rem;bottom:.35rem;letter-spacing:.08em}
 .center h2,.sub h2,.about h2,.brief h2{font-size:2rem;margin-bottom:.9rem}
 .svc{font-size:.78rem;margin-bottom:.7rem}
-.svc span{margin:0 .45rem}
+.svc{font-size:clamp(.5rem,2.9vw,.78rem);letter-spacing:.02em;white-space:nowrap;margin-bottom:.8rem}.svc span{margin:0 .4em}
 .about{grid-template-columns:34% 1fr;gap:1rem}
 .about p{font-size:.76rem;line-height:1.5;margin-bottom:.8rem}
 .brief>p{font-size:.8rem;margin-bottom:1.25rem}
@@ -313,10 +314,10 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 
   <section class="block center" id="services">
     <h2>Services</h2>
-    <p class="svc">Product CGI &amp; Animation<span>•</span>FOOH &amp; Visual Effects</p>
-    <p class="svc">Virtual Reality<span>•</span>Architectural Visualization</p>
-    <p class="svc">Characters &amp; Environments<span>•</span>Animation &amp; Film</p>
-    <p class="svc">Design &amp; Post-Production</p>
+    <p class="svc"><b>Product CGI &amp; Animation</b><span>•</span><b>FOOH &amp; Visual Effects</b></p>
+    <p class="svc"><b>Virtual Reality</b><span>•</span><b>Architectural Visualization</b></p>
+    <p class="svc"><b>Characters &amp; Environments</b><span>•</span><b>Animation &amp; Film</b></p>
+    <p class="svc"><b>Design &amp; Post-Production</b></p>
   </section>
 
   <section class="block about" id="about">
