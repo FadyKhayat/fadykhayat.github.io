@@ -29,7 +29,7 @@ SETUP (everything you edit is in the script at the bottom, inside the EDIT HERE 
    Missing images show a dark placeholder.
 2. Add your YouTube, TikTok and X links in LINKS. Each link shows as a clickable icon (email too). Empty ones are hidden.
 3. For each project add a YouTube video ID (yt) or any page link (link). Leave both empty and clicking the tile opens the full image.
-   Extra images are found automatically: name them like the main image plus -2, -3, -4 (sci-fi-street-2.jpg). vertical:true makes a YouTube Short play tall.
+   Extra images are found automatically: name them like the main image plus -2, -3, -4 (sci-fi-street-2.jpg). vertical:true makes a YouTube Short play tall. pos:"50% 60%" fills the card by cropping a tall image around that point (the full image still opens on click).
 4. Video tiles: the cover image shows first. While a tile is on screen, a silent looping YouTube preview plays over it (it loads only then, to save data).
    Clicking the tile opens the YouTube video with sound.
 5. Showreel: videos/showreel.mp4 (optional poster: images/showreel-poster.jpg). Or paste a YouTube video ID into SHOWREEL.
@@ -398,6 +398,7 @@ const PROJECTS = [
   {title:"F40 in the garage", cat:"Product CGI & Animation", desc:"A white F40 in a dark garage, animated to Under Vato’s “Me Fume Un Gallito”.", img:"images/f40.jpg", yt:"", link:""},
   {title:"Overgrown soda can", cat:"Characters & Environments", desc:"A soda can reclaimed by nature in an abandoned world, built in Blender and graded in Photoshop.", img:"images/overgrown-can.jpg", yt:"", link:""},
   {title:"OBSBOT Tail 2 at the Esports World Cup", cat:"Product CGI & Animation", desc:"Product renders of the OBSBOT Tail 2 beside a 3D recreation of the Esports World Cup trophy in an arena-style setup.", img:"images/obsbot-tail2.jpg", yt:"", link:""},
+  {title:"The Last Remnant", cat:"Characters & Environments", desc:"A giant skull reclaimed by ivy in an abandoned wasteland, with a crew in green hazmat suits investigating it at sunset.", img:"images/the-last-remnant.jpg", pos:"50% 62%", yt:"", link:""},
   {title:"Nike concept animation", cat:"Product CGI & Animation", desc:"A 3D concept animation created for Nike.", img:"images/nike.jpg", yt:"WoCnpJXumZQ", vertical:true, link:""},
   {title:"Giant burger", cat:"FOOH & Visual Effects", desc:"An oversized burger breaking through a building’s glass façade, with destruction simulation and animated crowd reactions.", img:"images/burger.jpg", yt:"iBRjwx8IOzk", vertical:true, link:""},
   {title:"OBSBOT Meet 2 commercial", cat:"Product CGI & Animation", desc:"A product-commercial concept with a camera inside a vending machine and a playful reveal.", img:"images/obsbot-meet2.jpg", yt:"b8raXn_Vt4Y", vertical:true, link:""},
@@ -489,7 +490,7 @@ function render(cat) {
     else { if (flat[g] % 2 === 1 && seen[g] === 0) cls += " wide"; seen[g]++; }
     const cta = p.yt ? "Play video" : p.link ? "Open" : "View";
     const pv = p.yt ? `<iframe class="pv" data-src="${esc(ytEmbed(p.yt))}" title="" tabindex="-1" aria-hidden="true" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : "";
-    const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}<img src="${esc(p.img)}" alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}" loading="lazy" decoding="async" onerror="this.remove()"><span class="cta">${cta}</span></div>`;
+    const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}<img src="${esc(p.img)}" alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}"${p.pos ? ` style="object-fit:cover;object-position:${esc(p.pos)}"` : ""} loading="lazy" decoding="async" onerror="this.remove()"><span class="cta">${cta}</span></div>`;
     return `<figure class="${cls}">${tile}<figcaption><h3>${esc(p.title)}</h3><span class="lab">${esc(p.cat)}</span><p>${esc(p.desc)}</p></figcaption></figure>`;
   }).join("");
   grid.querySelectorAll("iframe.pv").forEach(f => {
