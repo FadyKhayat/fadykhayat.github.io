@@ -62,7 +62,7 @@ h1,h2,.brand{margin:0;font-weight:800;font-stretch:62%;text-transform:uppercase;
 video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .stage .in{position:absolute;inset:auto 0 0 0;z-index:1;padding:0 var(--pad) clamp(1.25rem,3vw,2.5rem)}
 .stage .soon{position:absolute;top:1rem;right:1rem;z-index:1;color:var(--muted)}
-.hero h1{font-size:clamp(3rem,11vw,10rem);margin-bottom:1.25rem}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:10.75rem;height:3rem;padding:0 .5rem;font-size:.75rem;letter-spacing:.12em;line-height:1.25;text-align:center;white-space:nowrap;border:1px solid var(--text)}
 .sm-br{display:none}
@@ -166,7 +166,6 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .top nav a{font-size:.6rem;letter-spacing:.06em}
 .stage .in{padding-bottom:.65rem}
 .stage .soon{top:3rem;right:.85rem;font-size:.55rem}
-.hero h1{font-size:clamp(1.9rem,9.5vw,3rem);margin-bottom:.5rem}
 .btns{gap:.35rem}
 .btn{width:82px;height:31px;padding:0 .15rem;font-size:.56rem;letter-spacing:.06em;line-height:1.15;white-space:normal}.sm-br{display:inline}
 .filters{gap:.4rem 1rem;margin:1rem 0 1.25rem}
@@ -300,7 +299,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
       <div class="vid" id="reel"></div>
       <span class="lab soon" id="soon">Showreel coming soon</span>
       <div class="in">
-        <h1>Fady<br>Khayat</h1>
+        <h1 class="sr">Fady Khayat, 3D Artist and Creative Director</h1>
         <div class="btns">
           <a class="btn solid" href="#work">View work</a>
           <a class="btn" href="#brief">Send a brief</a>
