@@ -237,6 +237,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .fld label.upbtn{display:inline-block;margin:0;padding:.6rem 1.1rem;border:1px solid var(--text);color:var(--text);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .fld label.upbtn:hover{background:var(--text);color:var(--bg)}
 .up input[type=file]:focus-visible+*,.up:focus-within .upbtn{outline:2px solid var(--text);outline-offset:2px}
+.btn.fsz,.fld label.upbtn.fsz{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:10.75rem;height:3rem;padding:0 .5rem;font-size:.75rem;letter-spacing:.12em;line-height:1.25;white-space:nowrap;text-align:center;margin:0}
 .uplist{display:flex;flex-direction:column;gap:.4rem;width:100%;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere;min-width:0}
 .uplist:empty{display:none}
 .uplist .chip{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.45rem .7rem;border:1px solid var(--line);background:#111114;color:var(--text)}
@@ -247,6 +248,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .upclr:hover{color:var(--text)}
 .uphelp{margin:.6rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.5}
 @media (max-width:760px){.fld label.upbtn{font-size:.62rem;padding:.55rem .9rem;letter-spacing:.08em}.uplist,.uphelp{font-size:.72rem}.upclr{font-size:.72rem}}
+@media (max-width:760px){.btn.fsz,.fld label.upbtn.fsz{width:109px;height:36px;padding:0 .25rem;font-size:.62rem;letter-spacing:.08em;line-height:1.15;white-space:normal}}
 </style>
 <script type="application/ld+json">
 {
@@ -335,7 +337,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
     <div class="brief" id="brief">
       <h2>Tell me about your project</h2>
       <p>Drop a line about the project — timeline, scope, vibe — or skip the form and book a call.</p>
-      <div class="btns" style="margin:0 0 1rem"><a class="btn solid bookLink" id="bookBtn" href="#">Book a 30<br class="sm-br"> min call</a></div>
+      <div class="btns" style="margin:0 0 1rem"><a class="btn fsz solid bookLink" id="bookBtn" href="#">Book a 30<br class="sm-br"> min call</a></div>
       <p class="alt"><a class="mailsm" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span></span></a></p>
       <form id="briefForm">
         <div class="fields">
@@ -347,11 +349,11 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
           <div class="fld"><label for="f-dl">Deadline or timeline</label><input id="f-dl" name="deadline" placeholder="3 weeks, or 15 Jan"></div>
           <div class="fld full" id="custWrap" hidden><label for="f-cust">Your budget</label><input id="f-cust" name="custom_budget" placeholder="For example: $7,500 or €6,850"></div>
           <div class="fld full"><label for="f-det">Project brief</label><textarea id="f-det" name="details" required placeholder="What are we making, who is it for, and where will it be used?"></textarea></div>
-          <div class="fld full"><label for="f-ref">Reference links or files (optional)</label><input id="f-ref" name="references" placeholder="Links to references or your product page"><div class="up"><label class="upbtn" for="f-files">Attach files</label><input type="file" id="f-files" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.txt,.zip,.mp4,.mov,.mp3,.wav"><span class="uplist" id="upList" aria-live="polite"></span></div><p class="uphelp">Accepted formats: JPG, JPEG, PNG, WEBP, PDF, DOC, DOCX, TXT, ZIP, MP4, MOV, MP3, WAV. Up to 5 files, 10 MB in total. Larger files or video? Paste a Drive, Dropbox or WeTransfer link in the box above.</p></div>
+          <div class="fld full"><label for="f-ref">Reference links or files (optional)</label><input id="f-ref" name="references" placeholder="Links to references or your product page"><div class="up"><label class="upbtn fsz" for="f-files">Attach files</label><input type="file" id="f-files" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.txt,.zip,.mp4,.mov,.mp3,.wav"><span class="uplist" id="upList" aria-live="polite"></span></div><p class="uphelp">Accepted formats: JPG, JPEG, PNG, WEBP, PDF, DOC, DOCX, TXT, ZIP, MP4, MOV, MP3, WAV. Up to 5 files, 10 MB in total. Larger files or video? Paste a Drive, Dropbox or WeTransfer link in the box above.</p></div>
           <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <div class="btns" style="margin-top:1.5rem">
-          <button class="btn solid" type="submit" id="briefBtn">Send brief</button>
+          <button class="btn fsz solid" type="submit" id="briefBtn">Send brief</button>
           <span class="reply">Replies usually within 24h.</span>
         </div>
         <p id="briefMsg" role="status" aria-live="polite"></p>
