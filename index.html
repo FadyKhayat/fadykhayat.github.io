@@ -513,6 +513,12 @@ window.addEventListener("message", e => {
 });
 
 PROJECTS.forEach(p => { if (!p.full) p.full = p.desc; }); // projects without a longer text show their short description under Read more
+// Menu and button links scroll to a section but keep the address clean, so refreshing the page stays where the visitor was (phones otherwise jump back to the section named in the address).
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute("href").length < 2) return;
+  setTimeout(() => { try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {} }, 0);
+});
 const kind = p => p.yt ? 1 : p.link ? 2 : 0; // 0 = image, 1 = video, 2 = VR tour
 function render(cat) {
   const list = PROJECTS.map((p, i) => ({p, i})).filter(x => cat === "All" || x.p.cat === cat)
