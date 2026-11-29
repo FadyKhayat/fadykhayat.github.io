@@ -55,7 +55,7 @@ h1,h2,.brand{margin:0;font-weight:800;font-stretch:62%;text-transform:uppercase;
 
 .hero{padding:0}
 .stage{position:relative;height:56.25vw;height:min(56.25vw,100svh);overflow:hidden;background:linear-gradient(160deg,#26262b,#141416)}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,11,.85),rgba(10,10,11,.1) 60%,rgba(10,10,11,.3));pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,11,.72),rgba(10,10,11,0) 50%,rgba(10,10,11,.2));pointer-events:none}
 .vid{position:absolute;inset:0}
 .vid iframe{width:100%;height:100%;border:0;pointer-events:none}
 .vid video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -106,7 +106,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .sub{margin-bottom:1.625rem;padding:0 var(--pad);text-align:center}
 .sub h2{font-size:clamp(3rem,9vw,6.5rem)}
 
-.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,62ch);justify-content:center;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);max-width:calc(900px + 2*var(--pad));margin-left:auto;margin-right:auto;gap:clamp(2rem,6vw,5rem);align-items:start}
 .about h2{grid-column:1/-1;text-align:center;font-size:clamp(3rem,9vw,6.5rem);margin-bottom:0}
 .about{row-gap:2.2rem}
 .about>div:last-child>p:first-child{margin-top:-.38em}
