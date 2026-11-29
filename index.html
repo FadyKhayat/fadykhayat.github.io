@@ -64,7 +64,8 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .stage .soon{position:absolute;top:1rem;right:1rem;z-index:1;color:var(--muted)}
 .hero h1{font-size:clamp(3rem,11vw,10rem);margin-bottom:1.25rem}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-block;padding:.9rem 1.6rem;border:1px solid var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:10.75rem;height:3rem;padding:0 .5rem;font-size:.75rem;letter-spacing:.12em;line-height:1.25;text-align:center;white-space:nowrap;border:1px solid var(--text)}
+.sm-br{display:none}
 .btn:hover{background:var(--text);color:var(--bg)}
 .btn.solid{background:var(--text);color:var(--bg)}
 .btn.solid:hover{background:transparent;color:var(--text)}
@@ -167,7 +168,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .stage .soon{top:3rem;right:.85rem;font-size:.55rem}
 .hero h1{font-size:clamp(1.9rem,9.5vw,3rem);margin-bottom:.5rem}
 .btns{gap:.35rem}
-.btn{padding:.45rem .65rem;font-size:.56rem;letter-spacing:.08em}
+.btn{width:82px;height:31px;padding:0 .15rem;font-size:.56rem;letter-spacing:.06em;line-height:1.15;white-space:normal}.sm-br{display:inline}
 .filters{gap:.4rem 1rem;margin:1rem 0 1.25rem}
 .filters button{font-size:.62rem;letter-spacing:.08em}
 .grid{gap:1.75rem 6px}
@@ -192,6 +193,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .fld input,.fld select{height:2.75rem}
 .fld select{padding-right:1.6rem;background-position:right .5rem center}
 .reply{font-size:.7rem}
+.brief>p.alt{font-size:.7rem}.mailsm{gap:.35rem}.mailsm svg{width:12px;height:12px}
 .ico{width:38px;height:38px}
 .ico svg{width:17px;height:17px}
 .foot strong{font-size:1.1rem}
@@ -333,7 +335,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
     <div class="brief" id="brief">
       <h2>Tell me about your project</h2>
       <p>Drop a line about the project — timeline, scope, vibe — or skip the form and book a call.</p>
-      <div class="btns" style="margin:0 0 1rem"><a class="btn solid bookLink" id="bookBtn" href="#">Book a 30 min call</a></div>
+      <div class="btns" style="margin:0 0 1rem"><a class="btn solid bookLink" id="bookBtn" href="#">Book a 30<br class="sm-br"> min call</a></div>
       <p class="alt"><a class="mailsm" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span></span></a></p>
       <form id="briefForm">
         <div class="fields">
