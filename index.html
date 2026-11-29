@@ -151,6 +151,14 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 dialog iframe{width:100%;height:100%;border:0}
 dialog form{position:absolute;top:-2.5rem;right:0}
 dialog button{all:unset;cursor:pointer;color:#fff;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem .25rem}
+#info{width:min(640px,92vw);aspect-ratio:auto;background:var(--bg);color:var(--text);border:1px solid var(--line)}
+#info .infobody{max-height:78vh;overflow:auto;padding:2rem 1.75rem}
+#info h3{margin:0 0 1rem;font-size:1.15rem;line-height:1.3}
+#info .lab{display:block;margin-bottom:1.25rem;color:var(--muted)}
+#info p{margin:0 0 1rem;color:var(--muted);font-size:.95rem;line-height:1.6}
+#info p:last-child{margin-bottom:0}
+.rm{all:unset;cursor:pointer;display:inline-block;margin:.7rem .45rem 0;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--text)}
+.rm:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 #lb{width:auto;max-width:96vw;aspect-ratio:auto;background:transparent;overflow:visible}
 #lb img{display:block;max-width:94vw;max-height:78vh;margin:0 auto;object-fit:contain;transition:opacity .2s}
@@ -183,7 +191,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .card h3{font-size:.8rem}
 .card .lab{font-size:.52rem;letter-spacing:.08em;margin:.1rem 0 .25rem}
 .card p{font-size:.64rem;line-height:1.4}
-.more{font-size:.54rem;margin-top:.4rem}
+.more{font-size:.54rem;margin-top:.4rem}.rm{font-size:.54rem;margin:.4rem .3rem 0}#info .infobody{padding:1.25rem 1.1rem}#info p{font-size:.8rem}#info h3{font-size:1rem}
 .pic .cta{font-size:.48rem;padding:.2rem .4rem;right:.35rem;bottom:.35rem;letter-spacing:.08em}
 .center h2,.sub h2,.about h2,.brief h2{font-size:2rem;margin-bottom:.9rem}
 .svc{font-size:.78rem;margin-bottom:.7rem}
@@ -380,6 +388,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 </footer>
 
 <dialog id="dlg"><form method="dialog"><button aria-label="Close video">Close</button></form><iframe id="frame" title="Project video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></dialog>
+<dialog id="info"><form method="dialog"><button aria-label="Close details">Close</button></form><div class="infobody"><h3 id="infoT"></h3><div id="infoB"></div></div></dialog>
 <dialog id="lb"><form method="dialog"><button aria-label="Close image">Close</button></form><button class="lbnav" id="prev" aria-label="Previous image">‹</button><button class="lbnav" id="next" aria-label="Next image">›</button><img id="lbimg" alt=""><div id="lbcap"></div></dialog>
 
 <script>
@@ -406,13 +415,13 @@ const PROJECTS = [
   {title:"Sci-fi city street", cat:"Characters & Environments", desc:"A cinematic street scene built around lighting, atmosphere and a small story, shown with clay breakdowns.", img:"images/sci-fi-street.jpg", yt:"", link:""},
   {title:"F40 in the garage", cat:"Product CGI & Animation", desc:"A white F40 in a dark garage, animated to Under Vato’s “Me Fume Un Gallito”.", img:"images/f40.jpg", yt:"", link:""},
   {title:"Overgrown soda can", cat:"Characters & Environments", desc:"A soda can reclaimed by nature in an abandoned world, built in Blender and graded in Photoshop.", img:"images/overgrown-can.jpg", yt:"", link:""},
-  {title:"OBSBOT Tail 2 at the Esports World Cup", cat:"Product CGI & Animation", desc:"Product renders of the OBSBOT Tail 2 beside a 3D recreation of the Esports World Cup trophy in an arena-style setup.", img:"images/obsbot-tail2.jpg", yt:"", link:""},
+  {title:"OBSBOT Tail 2 at the Esports World Cup", cat:"Product CGI & Animation", desc:"Product renders of the OBSBOT Tail 2 beside a custom 3D recreation of the Esports World Cup trophy.", head:"OBSBOT x Esports World Cup | 3D Product Visualization", full:"Created a series of 3D product renders for OBSBOT Tail 2, showcasing the camera alongside a custom 3D recreation of the Esports World Cup trophy.\n\nThe project involved building a complete 3D environment inspired by the real Esports World Cup arena, bringing the product and event setting together in a cohesive visual presentation.\n\nThe final renders combine product visualization, environment design, lighting, and CGI to highlight OBSBOT Tail 2, which served as a main camera for Esports World Cup tournament broadcasts.", img:"images/obsbot-tail2.jpg", yt:"", link:""},
   {title:"The Last Remnant", cat:"Characters & Environments", desc:"A giant skull reclaimed by ivy in an abandoned wasteland, with a crew in green hazmat suits investigating it at sunset.", img:"images/the-last-remnant.jpg", pos:"50% 62%", yt:"", link:""},
-  {title:"Nike concept animation", cat:"Product CGI & Animation", desc:"A 3D concept animation created for Nike.", img:"images/nike.jpg", yt:"WoCnpJXumZQ", vertical:true, link:""},
-  {title:"Giant burger", cat:"FOOH & Visual Effects", desc:"An oversized burger breaking through a building’s glass façade, with destruction simulation and animated crowd reactions.", img:"images/burger.jpg", yt:"iBRjwx8IOzk", vertical:true, link:""},
-  {title:"OBSBOT Meet 2 commercial", cat:"Product CGI & Animation", desc:"A product-commercial concept with a camera inside a vending machine and a playful reveal.", img:"images/obsbot-meet2.jpg", yt:"b8raXn_Vt4Y", vertical:true, link:""},
-  {title:"3D gym virtual tour", cat:"Virtual Reality", desc:"A dark, cinematic gym you can walk through in 360°, with a full reverse view of reception, shop area and exit.", img:"images/dark-gym-360.jpg", yt:"", link:"https://fadykhayat.github.io/3D-Gym-VirtualTour/"},
-  {title:"Interactive apartment tour", cat:"Virtual Reality", desc:"A client’s floor plan turned into an interactive 4K 360° tour, modeled and textured in Blender and built in 3DVista for desktop, mobile and VR headsets.", img:"images/apartment-tour.jpg", yt:"", link:"https://fadykhayat.github.io/3DVirtualTour/"}
+  {title:"Nike concept animation", cat:"Product CGI & Animation", desc:"A 3D concept animation I created for Nike.", head:"A 3D concept animation I created for Nike", full:"Created a Nike-inspired animation concept featuring a dynamic sneaker visual in an urban environment.\n\nI handled the project from concept development to final render, including 3D environment creation, scene setup, texturing, simulation, animation, lighting, and rendering.\n\nThe goal was to create a bold, high-impact CGI visual that combines product storytelling, dynamic motion, and cinematic presentation for social media.\n\nThis is an independent concept project, not an official Nike campaign.", img:"images/nike.jpg", yt:"WoCnpJXumZQ", vertical:true, link:""},
+  {title:"Giant burger", cat:"FOOH & Visual Effects", desc:"A surreal CGI advertising concept of a giant burger crashing through a building’s glass façade.", head:"Giant Burger CGI Animation | 3D Destruction", full:"Created a surreal CGI advertising concept featuring a giant burger crashing through a building’s glass facade, sending glass shards scattering as people react and run from the scene.\n\nI developed the 3D scene and brought the concept to life through environment creation, 3D modeling, texturing, animation, physics simulations, lighting, and final rendering.\n\nThe project combines oversized product imagery, destruction effects, and cinematic visual storytelling to create a striking, attention-grabbing CGI sequence.", img:"images/burger.jpg", yt:"iBRjwx8IOzk", vertical:true, link:""},
+  {title:"OBSBOT Meet 2 commercial", cat:"Product CGI & Animation", desc:"A 3D product launch animation for OBSBOT’s Meet 2 webcam, built around a playful vending machine concept.", head:"OBSBOT Meet 2 | 3D Product Animation", full:"Created a 3D product launch animation for OBSBOT’s new Meet 2 webcam, built around a playful vending machine concept. A robot swipes its credit card to purchase the webcam, triggering the product to drop from the machine.\n\nThe animation combines product visualization, creative storytelling, and CGI to introduce the new product in an engaging commercial format.", img:"images/obsbot-meet2.jpg", yt:"b8raXn_Vt4Y", vertical:true, link:""},
+  {title:"3D gym virtual tour", cat:"Virtual Reality", desc:"A dark, moody 360° gym built from scratch in Blender and delivered as a VR virtual tour for headset, phone and desktop.", head:"3D Gym Virtual Tour | 360° VR Experience", full:"A dark, moody 360° gym built from scratch in Blender and delivered as a VR virtual tour for headset, phone and desktop. I handled everything: layout, modeling, texturing, lighting and rendering.\n\nPersonal concept project showing the kind of immersive space I build for clients.", img:"images/dark-gym-360.jpg", yt:"", link:"https://fadykhayat.github.io/3D-Gym-VirtualTour/"},
+  {title:"Interactive apartment tour", cat:"Virtual Reality", desc:"A full 3D architectural visualization and interactive virtual tour, built from a client-provided floor plan.", head:"Interactive 3D Virtual Tour (VR) & Architectural Visualization", full:"Developed a complete 3D architectural visualization and interactive virtual tour based on a client-provided floor plan.\n\nI created the entire 3D environment, modeled the architectural elements and assets, and applied 4K textures throughout the scene. The environment was rendered in 4K and integrated into an interactive virtual tour using 3DVista Virtual Tour, allowing users to explore the space digitally.\n\nThe project combined 3D modeling, architectural visualization, texturing, rendering, and interactive virtual tour development to transform a floor plan into an immersive digital experience.", img:"images/apartment-tour.jpg", yt:"", link:"https://fadykhayat.github.io/3DVirtualTour/"}
 ];
 /* ===== end of editable area ===== */
 
@@ -502,6 +511,7 @@ window.addEventListener("message", e => {
   if (f && f.getAttribute("src") !== "about:blank") f.classList.add("on");
 });
 
+PROJECTS.forEach(p => { if (!p.full) p.full = p.desc; }); // projects without a longer text show their short description under Read more
 const kind = p => p.yt ? 1 : p.link ? 2 : 0; // 0 = image, 1 = video, 2 = VR tour
 function render(cat) {
   const list = PROJECTS.map((p, i) => ({p, i})).filter(x => cat === "All" || x.p.cat === cat)
@@ -515,7 +525,7 @@ function render(cat) {
     const cta = p.yt ? "Play video" : p.link ? "Open" : "View";
     const pv = p.yt ? `<iframe class="pv" data-src="${esc(ytEmbed(p.yt))}" title="" tabindex="-1" aria-hidden="true" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : "";
     const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}<img src="${esc(p.img)}" alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} loading="lazy" decoding="async" onerror="this.remove()"><span class="cta">${cta}</span></div>`;
-    return brk + `<figure class="${cls}">${tile}<figcaption><h3>${esc(p.title)}</h3><span class="lab">${esc(p.cat)}</span><p>${esc(p.desc)}</p></figcaption></figure>`;
+    return brk + `<figure class="${cls}">${tile}<figcaption>${p.full ? `<h3>${esc(p.head || p.title)}</h3><button class="rm" data-i="${i}">Read more</button>` : `<h3>${esc(p.title)}</h3><span class="lab">${esc(p.cat)}</span><p>${esc(p.desc)}</p>`}</figcaption></figure>`;
   }).join("");
   grid.querySelectorAll("iframe.pv").forEach(f => {
     f.addEventListener("load", () => {
@@ -553,6 +563,14 @@ function showImg() {
   const done = () => { if (tok !== showTok) return; lbimg.src = url; lb.classList.remove("loading"); lbcap.textContent = gp.title + count; ahead(); };
   im.onload = done; im.onerror = done; im.src = url;
 }
+const info = $("#info"), infoT = $("#infoT"), infoB = $("#infoB");
+function openInfo(i) {
+  const p = PROJECTS[i];
+  infoT.textContent = p.head || p.title;
+  infoB.innerHTML = p.full.split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("");
+  info.showModal();
+}
+info.addEventListener("click", e => { if (e.target === info) info.close(); });
 function openProject(i) {
   const p = PROJECTS[i];
   if (p.yt) { dlg.classList.toggle("v", !!p.vertical); frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(p.yt) + "?autoplay=1&rel=0&cc_load_policy=0"; dlg.showModal(); }
@@ -608,7 +626,7 @@ lb.addEventListener("touchend", e => { // swipe left = next, swipe right = previ
 }, {passive: true});
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 lb.addEventListener("keydown", e => { if (gal.length > 1 && e.key === "ArrowLeft") step(-1); if (gal.length > 1 && e.key === "ArrowRight") step(1); });
-grid.addEventListener("click", e => { const mo = e.target.closest(".more"); if (mo) return openGallery(+mo.dataset.i); const t = e.target.closest("[role=button]"); if (t) openProject(+t.dataset.i); });
+grid.addEventListener("click", e => { const rm = e.target.closest(".rm"); if (rm) return openInfo(+rm.dataset.i); const mo = e.target.closest(".more"); if (mo) return openGallery(+mo.dataset.i); const t = e.target.closest("[role=button]"); if (t) openProject(+t.dataset.i); });
 grid.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button]")) { e.preventDefault(); openProject(+e.target.dataset.i); } });
 dlg.addEventListener("close", () => { frame.src = ""; });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
