@@ -32,7 +32,7 @@ SETUP (everything you edit is in the script at the bottom, inside the EDIT HERE 
    Extra images are found automatically: name them like the main image plus -2, -3, -4 (sci-fi-street-2.jpg). vertical:true makes a YouTube Short play tall. pos:"50% 60%" fills the card by cropping a tall image around that point (the full image still opens on click).
 4. Video tiles: the cover image shows first. While a tile is on screen, a silent looping YouTube preview plays over it (it loads only then, to save data).
    Clicking the tile opens the YouTube video with sound.
-5. Showreel: videos/showreel.mp4 (optional poster: images/showreel-poster.jpg). Or paste a YouTube video ID into SHOWREEL.
+5. Showreel: videos/showreel.mp4 (optional poster: images/showreel-poster.jpg). Optional phone version in 9:16: videos/showreel-phone.mp4 (poster: images/showreel-poster-phone.jpg). Or paste a YouTube video ID into SHOWREEL.
 6. Brief form: the first time anyone sends a brief, FormSubmit emails you a link to confirm your address. Click it once (check spam).
 7. Book a call: paste your Calendly, Cal.com or Google Calendar link into BOOKING.
 -->
@@ -64,6 +64,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .stage .soon{position:absolute;top:1rem;right:1rem;z-index:1;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.stage .btns{justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:10.75rem;height:3rem;padding:0 .5rem;font-size:.75rem;letter-spacing:.12em;line-height:1.25;text-align:center;white-space:nowrap;border:1px solid var(--text)}
 .sm-br{display:none}
 .btn:hover{background:var(--text);color:var(--bg)}
@@ -102,11 +103,13 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .svc{margin:0 0 1rem;font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text)!important}
 .svc span{margin:0 .9rem;color:var(--muted)}
 .svc b{font-weight:inherit;white-space:nowrap}
-.sub{margin-bottom:1.5rem;padding:0 var(--pad);text-align:center}
-.sub h2{font-size:clamp(2.5rem,7vw,5rem)}
+.sub{margin-bottom:1.625rem;padding:0 var(--pad);text-align:center}
+.sub h2{font-size:clamp(3rem,9vw,6.5rem)}
 
 .about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,62ch);justify-content:center;gap:clamp(2rem,6vw,5rem);align-items:start}
-.about h2{font-size:clamp(3rem,8vw,6rem);margin-bottom:1.5rem}
+.about h2{grid-column:1/-1;text-align:center;font-size:clamp(3rem,9vw,6.5rem);margin-bottom:0}
+.about{row-gap:2.2rem}
+.about>div:last-child>p:first-child{margin-top:-.38em}
 .about p{max-width:62ch;margin:0 0 1.25rem;color:var(--muted)}
 
 .icons{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;list-style:none;margin:1.25rem 0 0;padding:0}
@@ -116,8 +119,9 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .ico.txt{width:auto;padding:0 1.1rem;border-radius:23px;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase}
 button.btn{font-family:inherit;cursor:pointer;line-height:inherit;color:inherit;background:none}
 .brief{max-width:900px;margin:0 auto}
-.brief h2{font-size:clamp(2.5rem,7vw,5rem);margin-bottom:1rem}
+.brief h2{font-size:clamp(2.5rem,7vw,5rem);margin-bottom:1.875rem}
 .brief>p{color:var(--muted);max-width:58ch;margin:0 0 2rem}
+.brief>p:not(.alt){max-width:none}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1.5rem}
 .fields .full{grid-column:1/-1}
 .fld label{display:block;margin-bottom:.4rem;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -164,11 +168,12 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .brand{font-size:1.05rem}
 .top nav{gap:.7rem}
 .top nav a{font-size:.6rem;letter-spacing:.06em}
-.stage .in{padding-bottom:.65rem}
+.stage{height:100vh;height:100svh}
+.stage .in{padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))}
 .stage .soon{top:3rem;right:.85rem;font-size:.55rem}
 .btns{gap:.35rem}
 .btn{width:82px;height:31px;padding:0 .15rem;font-size:.56rem;letter-spacing:.06em;line-height:1.15;white-space:normal}.sm-br{display:inline}
-.filters{gap:.4rem 1rem;margin:1rem 0 1.25rem}
+.filters{gap:.4rem 1rem;margin:.65rem 0 1.25rem}.sub{margin-bottom:0}
 .filters button{font-size:.62rem;letter-spacing:.08em}
 .grid{gap:1.75rem 6px}
 .card{flex-basis:calc(50% - 3px)}
@@ -183,16 +188,16 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .center h2,.sub h2,.about h2,.brief h2{font-size:2rem;margin-bottom:.9rem}
 .svc{font-size:.78rem;margin-bottom:.7rem}
 .svc{font-size:clamp(.5rem,2.9vw,.78rem);letter-spacing:.02em;white-space:nowrap;margin-bottom:.8rem}.svc span{margin:0 .4em}
-.about{grid-template-columns:34% 1fr;gap:1rem}
+.about{grid-template-columns:34% 1fr;gap:.4rem 1rem}.sub h2{margin-bottom:.65rem}
 .about p{font-size:.76rem;line-height:1.5;margin-bottom:.8rem}
-.brief>p{font-size:.8rem;margin-bottom:1.25rem}
+.brief>p:not(.alt){max-width:58ch}.brief>p{font-size:.8rem;margin-bottom:1.25rem}
 .fields{gap:.8rem .7rem}
 .fld label{font-size:.58rem;letter-spacing:.08em}
 .fld input,.fld select,.fld textarea{font-size:14px;padding:.55rem .6rem}
 .fld input,.fld select{height:2.75rem}
 .fld select{padding-right:1.6rem;background-position:right .5rem center}
 .reply{font-size:.7rem}
-.brief>p.alt{font-size:.7rem}.mailsm{gap:.35rem}.mailsm svg{width:12px;height:12px}
+.brief>p.alt{font-size:.7rem;margin-bottom:1.1rem}.mailsm{gap:.35rem}.mailsm svg{width:12px;height:12px}
 .ico{width:38px;height:38px}
 .ico svg{width:17px;height:17px}
 .foot strong{font-size:1.1rem}
@@ -324,9 +329,9 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
   </section>
 
   <section class="block about" id="about">
+    <h2>About me</h2>
     <div class="tile" style="--img:url(images/fady.jpg)" role="img" aria-label="Portrait of Fady Khayat"></div>
     <div>
-      <h2>About me</h2>
       <p>I’m a 3D Artist &amp; Creative Director. I help brands and agencies turn ideas, products and spaces into compelling 3D visuals, from photoreal CGI ads to navigable virtual tours built from floor plans. Before moving into 3D, I worked as a designer at M&amp;C Saatchi and built my own clothing brand, so I think about the idea and the message as much as the render.</p>
       <p>I believe great CGI goes beyond aesthetics. It should serve a purpose and leave a lasting impression. I handle everything myself, from the first creative direction to the final grade, with clear communication and realistic timelines.</p>
     </div>
@@ -393,6 +398,7 @@ const LINKS = { // leave "" to hide a link
   GitHub: ""
 };
 const SHOWREEL_FILE = "videos/showreel.mp4"; // Video file in the videos folder. Used instead of the YouTube ID below.
+const SHOWREEL_FILE_PHONE = "videos/showreel-phone.mp4"; // Optional 9:16 version for phones. If the file is missing, phones play the main showreel instead.
 const SHOWREEL = ""; // YouTube video ID, e.g. "dQw4w9WgXcQ"
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL; // briefs are emailed to EMAIL
 // img = cover image in the images folder. yt = YouTube video ID (opens in a pop-up with sound). link = page to open (tour, Behance).
@@ -440,9 +446,25 @@ $("#socials").innerHTML = ORDER.filter(n => urls[n]).map(n => {
 }).join("");
 
 if (SHOWREEL_FILE) { // silent looping showreel; the poster image shows until it plays
-  $("#reel").innerHTML = `<video src="${esc(SHOWREEL_FILE)}" poster="images/showreel-poster.jpg" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>`;
+  const POSTER = "images/showreel-poster.jpg", POSTER_PHONE = "images/showreel-poster-phone.jpg";
+  const reelMQ = window.matchMedia("(max-width:760px)"); // same breakpoint as the phone layout
+  let phoneReelOK = !!SHOWREEL_FILE_PHONE;
+  const want = () => (reelMQ.matches && phoneReelOK) ? SHOWREEL_FILE_PHONE : SHOWREEL_FILE;
+  $("#reel").innerHTML = `<video src="${esc(want())}" poster="${POSTER}" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>`;
   $("#soon").hidden = true;
-  const rv = $("#reel video"); if (rv) { rv.muted = true; rv.play().catch(() => {}); }
+  const rv = $("#reel video");
+  if (rv) {
+    rv.muted = true; rv.play().catch(() => {});
+    rv.addEventListener("error", () => { // phone file missing: fall back to the main showreel
+      if (phoneReelOK && rv.getAttribute("src") === SHOWREEL_FILE_PHONE) { phoneReelOK = false; rv.src = SHOWREEL_FILE; rv.play().catch(() => {}); }
+    });
+    reelMQ.addEventListener("change", () => { // rotating the phone or resizing the window switches files
+      if (rv.getAttribute("src") !== want()) { rv.src = want(); rv.poster = reelMQ.matches && phoneReelOK && pOK ? POSTER_PHONE : POSTER; rv.play().catch(() => {}); }
+    });
+    let pOK = false; const pp = new Image();
+    pp.onload = () => { pOK = true; if (reelMQ.matches && phoneReelOK) rv.poster = POSTER_PHONE; };
+    pp.src = POSTER_PHONE;
+  }
 } else if (SHOWREEL) {
   const id = encodeURIComponent(SHOWREEL);
   $("#reel").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&cc_load_policy=0" title="Showreel" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>`;
