@@ -93,6 +93,8 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .pic img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;transition:filter .3s,opacity .5s}
 .vcard .pic img{object-fit:cover}
 .pic iframe.on + img{opacity:0}
+.pic video.pvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:var(--bg)}
+.pic video.pvv.on + img{opacity:0}
 .pic:hover img{filter:brightness(1.12)}
 .pic .cta{position:absolute;z-index:2;right:.75rem;bottom:.75rem;padding:.35rem .7rem;background:rgba(10,10,11,.75);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
 .block{padding:var(--sec) var(--pad) 0}
@@ -422,8 +424,8 @@ const PROJECTS = [
   {title:"Nike concept animation", cat:"Product CGI & Animation", desc:"A 3D concept animation I created for Nike.", head:"A 3D concept animation I created for Nike", full:"Created a Nike-inspired animation concept featuring a dynamic sneaker visual in an urban environment.\n\nI handled the project from concept development to final render, including 3D environment creation, scene setup, texturing, simulation, animation, lighting, and rendering.\n\nThe goal was to create a bold, high-impact CGI visual that combines product storytelling, dynamic motion, and cinematic presentation for social media.\n\nThis is an independent concept project, not an official Nike campaign.", img:"images/nike.jpg", yt:"WoCnpJXumZQ", vertical:true, link:""},
   {title:"Giant burger", cat:"FOOH & Visual Effects", desc:"A surreal CGI advertising concept of a giant burger crashing through a building’s glass façade.", head:"Giant Burger CGI Animation | 3D Destruction", full:"Created a surreal CGI advertising concept featuring a giant burger crashing through a building’s glass facade, sending glass shards scattering as people react and run from the scene.\n\nI developed the 3D scene and brought the concept to life through environment creation, 3D modeling, texturing, animation, physics simulations, lighting, and final rendering.\n\nThe project combines oversized product imagery, destruction effects, and cinematic visual storytelling to create a striking, attention-grabbing CGI sequence.", img:"images/burger.jpg", yt:"iBRjwx8IOzk", vertical:true, link:""},
   {title:"OBSBOT Meet 2 commercial", cat:"Product CGI & Animation", desc:"A 3D product launch animation for OBSBOT’s Meet 2 webcam, built around a playful vending machine concept.", head:"OBSBOT Meet 2 | 3D Product Animation", full:"Created a 3D product launch animation for OBSBOT’s new Meet 2 webcam, built around a playful vending machine concept. A robot swipes its credit card to purchase the webcam, triggering the product to drop from the machine.\n\nThe animation combines product visualization, creative storytelling, and CGI to introduce the new product in an engaging commercial format.", img:"images/obsbot-meet2.jpg", yt:"b8raXn_Vt4Y", vertical:true, link:""},
-  {title:"Pinkberry – City Centre & Zaitunay Bay", cat:"FOOH & Visual Effects", desc:"A FOOH video announcing two new Pinkberry Lebanon branches, at City Centre and Zaitunay Bay.", head:"Pinkberry | FOOH Campaign: City Centre & Zaitunay Bay", full:"Created a FOOH (fake out-of-home) video for Pinkberry Lebanon to announce two new branches, at City Centre and Zaitunay Bay in Beirut.\n\nGiant Pinkberry cups settle onto the City Centre building, and a floating cup appears on the Zaitunay Bay waterfront, blending CGI with real footage of both locations.\n\nI handled the entire project myself, from 3D modeling, tracking, animation, and compositing to lighting and final delivery.\n\nPaid client project. The video reached 230K+ views on Instagram.", img:"images/pinkberry-city-centre-zaitunay.jpg", mp4:"videos/pinkberry-city-centre-zaitunay.mp4", vertical:true, yt:"", link:""},
-  {title:"Pinkberry – Jounieh", cat:"FOOH & Visual Effects", desc:"A FOOH video announcing the new Pinkberry Lebanon branch in Jounieh.", head:"Pinkberry | FOOH Campaign: Jounieh Teleferique", full:"Created a FOOH video for Pinkberry Lebanon to announce its new branch in Jounieh, turning the Jounieh teleferique cabins into Pinkberry cups gliding above the bay.\n\nThe CGI was blended with real footage of the teleferique and the Jounieh coastline.\n\nI handled the entire project myself, from 3D modeling, tracking, animation, and compositing to lighting and final delivery.\n\nPaid client project. The video reached 130K+ views on Instagram. Together with the City Centre and Zaitunay Bay video, the campaign passed 360K+ views on Instagram.", img:"images/pinkberry-jounieh.jpg", mp4:"videos/pinkberry-jounieh.mp4", vertical:true, yt:"", link:""},
+  {title:"Pinkberry – City Centre & Zaitunay Bay", cat:"FOOH & Visual Effects", desc:"A FOOH video announcing two new Pinkberry Lebanon branches, at City Centre and Zaitunay Bay.", head:"Pinkberry | FOOH Campaign: City Centre & Zaitunay Bay", full:"Created a FOOH (fake out-of-home) video for Pinkberry Lebanon to announce two new branches, at City Centre and Zaitunay Bay in Beirut.\n\nGiant Pinkberry cups settle onto the City Centre building, and a floating cup appears on the Zaitunay Bay waterfront, blending CGI with real footage of both locations.\n\nI handled the entire project myself, from 3D modeling, tracking, animation, and lighting to compositing and final delivery.\n\nThe video reached 230K+ views on Instagram.", img:"images/pinkberry-city-centre-zaitunay.jpg", mp4:"videos/pinkberry-city-centre-zaitunay.mp4", pvmp4:"videos/pinkberry-city-centre-zaitunay-preview.mp4", vertical:true, yt:"", link:""},
+  {title:"Pinkberry – Jounieh", cat:"FOOH & Visual Effects", desc:"A FOOH video announcing the new Pinkberry Lebanon branch in Jounieh.", head:"Pinkberry | FOOH Campaign: Jounieh Teleferique", full:"Created a FOOH video for Pinkberry Lebanon to announce its new branch in Jounieh, turning the Jounieh teleferique cabins into Pinkberry cups gliding above the bay.\n\nThe CGI was blended with real footage of the teleferique and the Jounieh coastline.\n\nI handled the entire project myself, from 3D modeling, tracking, animation, and lighting to compositing and final delivery.\n\nThe video reached 130K+ views on Instagram. Together with the City Centre and Zaitunay Bay video, the campaign passed 360K+ views on Instagram.", img:"images/pinkberry-jounieh.jpg", mp4:"videos/pinkberry-jounieh.mp4", pvmp4:"videos/pinkberry-jounieh-preview.mp4", vertical:true, yt:"", link:""},
   {title:"3D gym virtual tour", cat:"Virtual Reality", desc:"A dark, moody 360° gym built from scratch in Blender and delivered as a VR virtual tour for headset, phone and desktop.", head:"3D Gym Virtual Tour | 360° VR Experience", full:"A dark, moody 360° gym built from scratch in Blender and delivered as a VR virtual tour for headset, phone and desktop. I handled everything: layout, modeling, texturing, lighting and rendering.\n\nPersonal concept project showing the kind of immersive space I build for clients.", img:"images/dark-gym-360.jpg", yt:"", link:"https://fadykhayat.github.io/3D-Gym-VirtualTour/"},
   {title:"Interactive apartment tour", cat:"Virtual Reality", desc:"A full 3D architectural visualization and interactive virtual tour, built from a client-provided floor plan.", head:"Interactive 3D Virtual Tour (VR) & Architectural Visualization", full:"Developed a complete 3D architectural visualization and interactive virtual tour based on a client-provided floor plan.\n\nI created the entire 3D environment, modeled the architectural elements and assets, and applied 4K textures throughout the scene. The environment was rendered in 4K and integrated into an interactive virtual tour using 3DVista Virtual Tour, allowing users to explore the space digitally.\n\nThe project combined 3D modeling, architectural visualization, texturing, rendering, and interactive virtual tour development to transform a floor plan into an immersive digital experience.", img:"images/apartment-tour.jpg", yt:"", link:"https://fadykhayat.github.io/3DVirtualTour/"}
 ];
@@ -487,6 +489,7 @@ if (SHOWREEL_FILE) { // silent looping showreel; the poster image shows until it
 // Some phones (iPhone Low Power Mode) refuse autoplay until the visitor touches the screen. On the first touch, start everything silently.
 function kick() {
   document.querySelectorAll(".vid video").forEach(v => { v.muted = true; if (v.paused) v.play().catch(() => {}); });
+  document.querySelectorAll("video.pvv[src]").forEach(v => { v.muted = true; if (v.paused) v.play().catch(() => {}); });
   document.querySelectorAll("iframe.pv").forEach(f => { try { f.contentWindow.postMessage(JSON.stringify({event: "command", func: "playVideo", args: []}), "*"); } catch (_) {} });
 }
 ["touchend", "pointerup", "click", "keydown"].forEach(ev => window.addEventListener(ev, kick, {passive: true}));
@@ -506,6 +509,15 @@ const pvObs = "IntersectionObserver" in window ? new IntersectionObserver(es => 
   if (e.isIntersecting) { f.dataset.vis = "1"; startPv(f); }
   else { f.dataset.vis = "0"; f.classList.remove("on"); if (f.getAttribute("src") !== "about:blank") f.src = "about:blank"; }
 }), {rootMargin: "80px", threshold: .25}) : null;
+// Previews stored on this site (short silent loops): they download and play only while the tile is on screen.
+function startV(v) {
+  const img = v.nextElementSibling;
+  const go = () => { if (!v.getAttribute("src")) v.src = v.dataset.src; v.muted = true; v.play().catch(() => {}); };
+  if (img && img.tagName === "IMG" && !img.complete) { img.addEventListener("load", go, {once: true}); img.addEventListener("error", go, {once: true}); }
+  else go();
+}
+function stopV(v) { v.pause(); v.classList.remove("on"); if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); } }
+const vObs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) startV(e.target); else stopV(e.target); }), {rootMargin: "80px", threshold: .25}) : null;
 window.addEventListener("message", e => {
   if (String(e.origin).indexOf("youtube") < 0) return;
   let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (_) { return; }
@@ -534,7 +546,8 @@ function render(cat) {
     const brk = prevG !== -1 && prevG !== g ? '<div class="brk"></div>' : ""; prevG = g;
     const cta = (p.yt || p.mp4) ? "Play video" : p.link ? "Open" : "View";
     const pv = p.yt ? `<iframe class="pv" data-src="${esc(ytEmbed(p.yt))}" title="" tabindex="-1" aria-hidden="true" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : "";
-    const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}<img src="${esc(p.img)}" alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} loading="lazy" decoding="async" onerror="this.remove()"><span class="cta">${cta}</span></div>`;
+    const pvv = p.pvmp4 ? `<video class="pvv" data-src="${esc(p.pvmp4)}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : "";
+    const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}${pvv}<img src="${esc(p.img)}" alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} loading="lazy" decoding="async" onerror="this.remove()"><span class="cta">${cta}</span></div>`;
     return brk + `<figure class="${cls}">${tile}<figcaption>${p.full ? `<h3>${esc(p.head || p.title)}</h3><button class="rm" data-i="${i}">Read more</button>` : `<h3>${esc(p.title)}</h3><span class="lab">${esc(p.cat)}</span><p>${esc(p.desc)}</p>`}</figcaption></figure>`;
   }).join("");
   grid.querySelectorAll("iframe.pv").forEach(f => {
@@ -544,6 +557,11 @@ function render(cat) {
       ping(); setTimeout(ping, 700); setTimeout(ping, 2000);
     });
     if (pvObs) pvObs.observe(f); else { f.dataset.vis = "1"; startPv(f); }
+  });
+  grid.querySelectorAll("video.pvv").forEach(v => {
+    v.muted = true;
+    v.addEventListener("playing", () => v.classList.add("on"));
+    if (vObs) vObs.observe(v); else startV(v);
   });
   decorate();
 }
