@@ -72,10 +72,10 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .btn.solid:hover{background:transparent;color:var(--text)}
 
 .tile{display:block;aspect-ratio:var(--r,4/5);background:var(--img,linear-gradient(#0000,#0000)) center/cover,linear-gradient(160deg,#26262b,#141416)}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:3.5rem 10px;padding:0 var(--pad);--r:16/9}
-.grid .brk{flex:0 0 100%;height:0;margin-top:-3.5rem}
+.grid{--rg:2.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;margin-bottom:calc(var(--rg) * -1);padding:0 var(--pad);--r:16/9} /* row spacing is a bottom margin on each card, so a group break (.brk) never adds extra space */
+.grid .brk{flex:0 0 100%;height:0}
 .grid .vcard{flex:0 0 calc(33.333% - 6.67px);--r:3/4}
-.card{margin:0;min-width:0;flex:0 0 calc(50% - 5px)}
+.card{margin:0 0 var(--rg);min-width:0;flex:0 0 calc(50% - 5px)}
 .card figcaption{padding:.9rem 0 0;text-align:center}
 .card h3{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3}
 .card .lab{display:block;margin:.2rem 0 .4rem;color:var(--muted)}
@@ -111,7 +111,31 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .pic.popen .ptog{background:transparent}
 .pic.popen .ptog svg{transform:rotate(180deg);filter:none}
 @media (hover:hover){.pic:not(.popen):hover .ptog svg{animation:dbob 1.1s ease-in-out 3}}
-@media (hover:none){.pic .ptog{opacity:.9}}
+/* touch screens: all arrows pop in together, bob three times like the desktop hover (~3.3 s), then hide for ~6.5 s, on a loop */
+@media (hover:none){
+  .pic .ptog{animation:pcycle 10s linear infinite}
+  .pic .ptog svg{animation:pbob 10s ease-in-out infinite}
+  .pic.popen .ptog{animation:none;opacity:1;visibility:visible}
+  .pic.popen .ptog svg{animation:none}
+}
+@keyframes pcycle{
+  0%{opacity:0;visibility:hidden}
+  1%{opacity:0;visibility:visible}
+  3%{opacity:.9;visibility:visible}
+  34%{opacity:.9;visibility:visible}
+  36%{opacity:0;visibility:visible}
+  37%,100%{opacity:0;visibility:hidden}
+}
+@keyframes pbob{
+  0%,1%{transform:none}
+  6.5%{transform:translateY(-5px)}
+  12%{transform:none}
+  17.5%{transform:translateY(-5px)}
+  23%{transform:none}
+  28.5%{transform:translateY(-5px)}
+  34%,100%{transform:none}
+}
+@media (hover:none) and (prefers-reduced-motion:reduce){.pic .ptog{animation:none;opacity:.9;visibility:visible}.pic .ptog svg{animation:none}}
 @media (max-width:760px){
   .pic{--ph:70%}
   .pic .ppan{padding:.35rem 1.5rem 1.4rem .5rem;font-size:.5rem;line-height:1.4}
@@ -263,10 +287,9 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .btn{width:82px;height:31px;padding:0 .15rem;font-size:.56rem;letter-spacing:.06em;line-height:1.15;white-space:normal}.sm-br{display:inline}
 .filters{gap:.4rem 1rem;margin:.65rem 0 1.25rem}.sub{margin-bottom:0}
 .filters button{font-size:.62rem;letter-spacing:.08em}
-.grid{gap:1.75rem 6px}
+.grid{--rg:1.3rem;gap:0 6px}
 .card{flex-basis:calc(50% - 3px)}
 .grid .vcard{flex-basis:calc(33.333% - 4px)}
-.grid .brk{margin-top:-1.75rem}
 .card figcaption{padding-top:.5rem}
 .card h3{font-size:.8rem}
 .card .lab{font-size:.52rem;letter-spacing:.08em;margin:.1rem 0 .25rem}
