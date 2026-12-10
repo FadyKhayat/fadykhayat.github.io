@@ -181,21 +181,52 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:.8125rem;letter-spac
 #vtime{font-size:.8rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-left:.35rem;color:#fff}
 #vc .vsp{flex:1}
 dialog.v #vc{padding-top:1.6rem}
+/* project details panel inside the viewers: arrow at the bottom shows / hides it */
+.dsc{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.dsc[hidden]{display:none}
+.dsc .dpanel{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;padding:1.4rem 1.8rem 3.4rem;background:rgba(10,10,11,.95);color:var(--text);text-align:left;pointer-events:auto;transform:translateY(101%);transition:transform .3s ease;overscroll-behavior:contain}
+.dsc.open .dpanel{transform:none}
+.dsc .dpanel h3{margin:0 0 .7rem;font-size:1rem;line-height:1.3}
+.dsc .dpanel p{margin:0 0 .75rem;color:var(--muted);font-size:.86rem;line-height:1.6}
+.dsc .dpanel p:last-child{margin-bottom:0}
+.dsc .dtog{all:unset;box-sizing:border-box;position:absolute;left:50%;bottom:.55rem;margin-left:-1.1rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;cursor:pointer;color:rgba(255,255,255,.8);background:rgba(10,10,11,.5);border-radius:50%;pointer-events:auto;transition:color .2s,opacity .25s,bottom .3s,background .2s}
+#dlg .dsc .dtog{bottom:3.7rem}
+.dsc .dtog:hover,.dsc .dtog:focus-visible{color:#fff}
+.dsc .dtog:focus-visible{outline:2px solid #fff;border-radius:50%}
+.dsc .dtog svg{width:1.6rem;height:1.6rem;fill:currentColor;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.65));transition:transform .3s}
+.dsc.open .dtog svg{transform:rotate(180deg);filter:none}
+.dsc.open .dtog{background:transparent}
+#dlg .dsc.open .dtog{bottom:.55rem}
+#dlg.dopen #vc{opacity:0;pointer-events:none}
+.dsc.hint:not(.open) .dtog svg{animation:dbob 1.1s ease-in-out 3}
+@keyframes dbob{50%{transform:translateY(-5px)}}
+#dlg.idle .dsc:not(.open) .dtog{opacity:0;pointer-events:none}
+#lbwrap{position:relative;display:table;margin:0 auto}
+#lbwrap .dsc .dtog{bottom:.35rem}
+@media (max-width:760px){
+  .dsc{position:fixed;overflow:visible}
+  .dsc .dpanel{max-height:46vh;padding:1rem 1.1rem 3.2rem;transition:transform .3s ease}
+  .dsc .dpanel h3{font-size:.85rem}
+  .dsc .dpanel p{font-size:.7rem;line-height:1.55}
+  #dlg .dsc .dtog,#lbwrap .dsc .dtog{position:fixed;bottom:.6rem}
+  .dsc .dtog svg{width:1.4rem;height:1.4rem}
+}
 #info{width:min(640px,92vw);aspect-ratio:auto;background:var(--bg);color:var(--text);border:1px solid var(--line)}
 #info .infobody{max-height:78vh;overflow:auto;padding:2rem 1.75rem}
 #info h3{margin:0 0 1rem;font-size:1.15rem;line-height:1.3}
 #info .lab{display:block;margin-bottom:1.25rem;color:var(--muted)}
 #info p{margin:0 0 1rem;color:var(--muted);font-size:.95rem;line-height:1.6}
 #info p:last-child{margin-bottom:0}
-.rm{all:unset;cursor:pointer;display:inline-block;margin:.7rem .45rem 0;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--text)}
-.rm:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.rm{all:unset;cursor:pointer;display:inline-block;margin:.7rem .45rem 0;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .2s}
+.rm:hover,.rm:active{color:#fff}
+.rm:focus-visible{color:#fff;outline:2px solid var(--text);outline-offset:3px}
 dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 #lb{width:auto;max-width:96vw;aspect-ratio:auto;background:transparent;overflow:visible}
 #lb img{display:block;max-width:94vw;max-height:78vh;margin:0 auto;object-fit:contain;transition:opacity .2s}
 #lb{touch-action:pan-y pinch-zoom}
 #lb.loading img{opacity:.35}
 #lbcap{padding-top:.75rem;color:var(--text);font-size:.95rem;text-align:center}
-.lbnav{position:absolute;top:50%;transform:translateY(-50%);font-size:2.5rem;line-height:1;padding:.5rem 1rem;background:rgba(10,10,11,.6)}
+.lbnav{position:absolute;z-index:5;top:50%;transform:translateY(-50%);font-size:2.5rem;line-height:1;padding:.5rem 1rem;background:rgba(10,10,11,.6)}
 #prev{left:0}
 #next{right:0}
 
@@ -221,7 +252,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .card h3{font-size:.8rem}
 .card .lab{font-size:.52rem;letter-spacing:.08em;margin:.1rem 0 .25rem}
 .card p{font-size:.64rem;line-height:1.4}
-.more{font-size:.54rem;margin-top:.4rem}.rm{font-size:.54rem;margin:.4rem .3rem 0}#info .infobody{padding:1.25rem 1.1rem}#info p{font-size:.8rem}#info h3{font-size:1rem}
+.more{font-size:.54rem;margin-top:.4rem}.rm{font-size:.4rem;margin:.4rem .3rem 0}#info .infobody{padding:1.25rem 1.1rem}#info p{font-size:.8rem}#info h3{font-size:1rem}
 .pic .cta{font-size:.48rem;padding:.2rem .4rem;right:.35rem;bottom:.35rem;letter-spacing:.08em}
 .pic .cta.ic{width:.7rem;height:.7rem;padding:0}.pic .cta.ic svg{width:.7rem;height:.7rem}
 .center h2,.sub h2,.about h2,.brief h2{font-size:2rem;margin-bottom:.9rem}
@@ -419,9 +450,9 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
   </div>
 </footer>
 
-<dialog id="dlg"><form method="dialog"><button aria-label="Close video">Close</button></form><iframe id="frame" title="Project video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><video id="vframe" controls playsinline preload="none" hidden></video><div id="vc" hidden><div class="vbar" id="vbar" role="slider" aria-label="Seek" tabindex="-1"><i id="vfill"></i></div><div class="vrow"><button type="button" id="vplay" aria-label="Play / pause"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg></span></button><div class="vvol"><button type="button" id="vmute" aria-label="Mute / unmute"><span class="i-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></span><span class="i-mut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg></span></button><input type="range" id="vvol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div><span id="vtime">0:00 / 0:00</span><span class="vsp"></span><button type="button" id="vfs" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div></div></dialog>
+<dialog id="dlg"><form method="dialog"><button aria-label="Close video">Close</button></form><iframe id="frame" title="Project video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><video id="vframe" controls playsinline preload="none" hidden></video><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div><div id="vc" hidden><div class="vbar" id="vbar" role="slider" aria-label="Seek" tabindex="-1"><i id="vfill"></i></div><div class="vrow"><button type="button" id="vplay" aria-label="Play / pause"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg></span></button><div class="vvol"><button type="button" id="vmute" aria-label="Mute / unmute"><span class="i-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></span><span class="i-mut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg></span></button><input type="range" id="vvol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div><span id="vtime">0:00 / 0:00</span><span class="vsp"></span><button type="button" id="vfs" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div></div></dialog>
 <dialog id="info"><form method="dialog"><button aria-label="Close details">Close</button></form><div class="infobody"><h3 id="infoT"></h3><div id="infoB"></div></div></dialog>
-<dialog id="lb"><form method="dialog"><button aria-label="Close image">Close</button></form><button class="lbnav" id="prev" aria-label="Previous image">‹</button><button class="lbnav" id="next" aria-label="Next image">›</button><img id="lbimg" alt=""><div id="lbcap"></div></dialog>
+<dialog id="lb"><form method="dialog"><button aria-label="Close image">Close</button></form><button class="lbnav" id="prev" aria-label="Previous image">‹</button><button class="lbnav" id="next" aria-label="Next image">›</button><div id="lbwrap"><img id="lbimg" alt=""><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div></div><div id="lbcap"></div></dialog>
 
 <script>
 /* ===== EDIT HERE ===== */
@@ -578,7 +609,7 @@ function render(cat) {
     const pv = p.yt ? `<iframe class="pv" data-src="${esc(ytEmbed(p.yt))}" title="" tabindex="-1" aria-hidden="true" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : "";
     const pvv = p.pvmp4 ? `<video class="pvv" data-src="${esc(p.pvmp4)}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : "";
     const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}${pvv}<img src="${esc(p.img)}" alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} loading="lazy" decoding="async" onerror="this.remove()"><span class="cta${ICO[cta] ? " ic" : ""}">${ICO[cta] || cta}</span></div>`;
-    return brk + `<figure class="${cls}">${tile}<figcaption>${p.full ? `<h3>${esc(p.head || p.title)}</h3><button class="rm" data-i="${i}">Read more</button>` : `<h3>${esc(p.title)}</h3><span class="lab">${esc(p.cat)}</span><p>${esc(p.desc)}</p>`}</figcaption></figure>`;
+    return brk + `<figure class="${cls}">${tile}<figcaption>${p.full ? `<h3>${esc(p.head || p.title)}</h3>${p.link ? `<button class="rm" data-i="${i}">Read more</button>` : ""}` : `<h3>${esc(p.title)}</h3><span class="lab">${esc(p.cat)}</span><p>${esc(p.desc)}</p>`}</figcaption></figure>`;
   }).join("");
   grid.querySelectorAll("iframe.pv").forEach(f => {
     f.addEventListener("load", () => {
@@ -629,8 +660,24 @@ function openInfo(i) {
   info.showModal();
 }
 info.addEventListener("click", e => { if (e.target === info) info.close(); });
+/* project details panel (inside the video / image viewers) */
+function setDesc(d, p) {
+  const s = d.querySelector(".dsc"); if (!s || !p.full) return;
+  d.classList.remove("dopen"); s.classList.remove("open", "hint"); s.querySelector(".dtog").setAttribute("aria-expanded", "false"); s.querySelector(".dtog").setAttribute("aria-label", "Show project details");
+  s.querySelector("h3").textContent = p.head || p.title;
+  s.querySelector(".dbody").innerHTML = p.full.split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("");
+  s.querySelector(".dpanel").scrollTop = 0; s.hidden = false;
+  void s.offsetWidth; s.classList.add("hint"); clearTimeout(s._h); s._h = setTimeout(() => s.classList.remove("hint"), 3600);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest(".dtog"); if (!t) return;
+  const s = t.closest(".dsc"), o = s.classList.toggle("open");
+  const dd = t.closest("dialog"); if (dd) dd.classList.toggle("dopen", o);
+  t.setAttribute("aria-expanded", o); t.setAttribute("aria-label", o ? "Hide project details" : "Show project details");
+});
 function openProject(i) {
   const p = PROJECTS[i];
+  if (p.mp4 || p.yt) setDesc(dlg, p);
   if (p.mp4) { // video stored on this site: loads only when opened
     dlg.classList.toggle("v", !!p.vertical); frame.hidden = true; vframe.hidden = false;
     vframe.poster = p.img; vframe.src = p.mp4; const own = fineMouse.matches; vframe.controls = !own; vc.hidden = !own; dlg.tabIndex = -1; dlg.showModal(); if (own) dlg.focus(); vSync(); vWake(); vframe.play().catch(() => {});
@@ -641,7 +688,7 @@ function openProject(i) {
 }
 function openGallery(i) {
   const p = PROJECTS[i];
-  gp = p; gal = [p.img, ...(p._more || [])]; gi = 0; showImg(); lb.showModal();
+  gp = p; gal = [p.img, ...(p._more || [])]; gi = 0; setDesc(lb, p); showImg(); lb.showModal();
   if (!p._more) findMore(p).then(m => { if (gp === p) { gal = [p.img, ...m]; showImg(); } });
 }
 function probe(u) { return new Promise(r => { const im = new Image(); im.onload = () => r(true); im.onerror = () => r(false); im.src = u; }); }
@@ -717,7 +764,7 @@ vbar.addEventListener("pointerup", () => { seeking = false; });
 $("#vfs").addEventListener("click", () => { const fs = document.fullscreenElement || document.webkitFullscreenElement; if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (dlg.requestFullscreen || dlg.webkitRequestFullscreen).call(dlg); });
 dlg.addEventListener("mousemove", vWake);
 dlg.addEventListener("keydown", e => {
-  if (vc.hidden || vframe.hidden || e.target.closest("input,#vc button,form")) return;
+  if (vc.hidden || vframe.hidden || e.target.closest("input,#vc button,form,.dsc")) return;
   const k = e.key.toLowerCase();
   if (k === " " || k === "k") { e.preventDefault(); vToggle(); }
   else if (k === "m") $("#vmute").click();
