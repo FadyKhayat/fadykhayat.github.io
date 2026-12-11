@@ -233,6 +233,18 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:.8125rem;letter-spac
 #vc .i-pause,#vc .i-mut{display:none}
 #dlg.playing #vc .i-play{display:none}#dlg.playing #vc .i-pause{display:block}
 #dlg.muted #vc .i-vol{display:none}#dlg.muted #vc .i-mut{display:block}
+#vflash{position:absolute;left:50%;top:50%;z-index:4;width:4.4rem;height:4.4rem;margin:-2.2rem 0 0 -2.2rem;border-radius:50%;background:rgba(20,20,20,.68);display:grid;place-items:center;pointer-events:none;opacity:0}
+#vflash svg{width:2.1rem;height:2.1rem;fill:#fff;grid-area:1/1;display:none}
+#vflash.p .f-pause,#vflash.pl .f-play{display:block}
+#vflash.go{animation:vflash .6s ease-out}
+@keyframes vflash{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+#vc .i-xfs,#vc .i-dv{display:none}
+#dlg.fs #vc .i-fs{display:none}#dlg.fs #vc .i-xfs{display:block}
+#dlg.theater #vc .i-th{display:none}#dlg.theater #vc .i-dv{display:block}
+#vc svg.fl{transform:scaleX(-1);width:1.3rem;height:1.3rem}
+#vc svg.st{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#dlg.v #vtheater{display:none}
+#dlg.theater:not(.v){width:min(1700px,98vw,calc((100vh - 1.2rem) * 16 / 9))}
 #vc .vvol{display:flex;align-items:center}
 #vc .vvol input{width:0;opacity:0;margin:0;accent-color:#fff;height:3px;cursor:pointer;transition:width .18s,opacity .18s,margin .18s}
 #vc .vvol:hover input,#vc .vvol:focus-within input{width:4.2rem;opacity:1;margin:0 .45rem 0 .1rem}
@@ -511,7 +523,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
   </div>
 </footer>
 
-<dialog id="dlg"><form method="dialog"><button aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><div id="vstage"><button type="button" class="lbnav" id="vprev" style="display:none" aria-label="Previous video">‹</button><button type="button" class="lbnav" id="vnext" style="display:none" aria-label="Next video">›</button><div id="vcap" style="display:none"></div><iframe id="frame" title="Project video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><video id="vframe" controls playsinline preload="none" hidden></video><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div><div id="vc" hidden><div class="vbar" id="vbar" role="slider" aria-label="Seek" tabindex="-1"><i id="vfill"></i></div><div class="vrow"><button type="button" id="vplay" aria-label="Play / pause"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg></span></button><div class="vvol"><button type="button" id="vmute" aria-label="Mute / unmute"><span class="i-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></span><span class="i-mut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg></span></button><input type="range" id="vvol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div><span id="vtime">0:00 / 0:00</span><span class="vsp"></span><button type="button" id="vfs" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div></div></div></dialog>
+<dialog id="dlg"><form method="dialog"><button aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><div id="vstage"><div id="vflash" aria-hidden="true"><svg class="f-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.5"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.5"/></svg><svg class="f-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.5-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg></div><button type="button" class="lbnav" id="vprev" style="display:none" aria-label="Previous video">‹</button><button type="button" class="lbnav" id="vnext" style="display:none" aria-label="Next video">›</button><div id="vcap" style="display:none"></div><iframe id="frame" title="Project video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><video id="vframe" controls playsinline preload="none" hidden></video><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div><div id="vc" hidden><div class="vbar" id="vbar" role="slider" aria-label="Seek" tabindex="-1"><i id="vfill"></i></div><div class="vrow"><button type="button" id="vplay" aria-label="Play / pause"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg></span></button><div class="vvol"><button type="button" id="vmute" aria-label="Mute / unmute"><span class="i-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></span><span class="i-mut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg></span></button><input type="range" id="vvol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div><span id="vtime">0:00 / 0:00</span><span class="vsp"></span><button type="button" id="vtheater" aria-label="Theater mode (t)"><span class="i-th"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.9" y="4.9" width="18.2" height="14.2" rx="2"/><path d="M3 15.2h18M9 8.2l2 1.8-2 1.8M15 8.2l-2 1.8 2 1.8"/></svg></span><span class="i-dv"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.9" y="4.9" width="18.2" height="14.2" rx="2"/><path d="M3 15.2h18M11 8.2l-2 1.8 2 1.8M13 8.2l2 1.8-2 1.8"/></svg></span></button><button type="button" id="vfs" aria-label="Full screen (f)"><span class="i-fs"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11V3h-8l3.29 3.29-10 10L3 13v8h8l-3.29-3.29 10-10L21 11z"/></svg></span><span class="i-xfs"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3.41 16.71 8.7 20 12h-8V4l3.29 3.29L20.59 2 22 3.41zM3.41 22l5.29-5.29L12 20v-8H4l3.29 3.29L2 20.59 3.41 22z"/></svg></span></button></div></div></div></dialog>
 <dialog id="info"><form method="dialog"><button aria-label="Close details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><div class="infobody"><h3 id="infoT"></h3><div id="infoB"></div></div></dialog>
 <dialog id="lb"><form method="dialog"><button aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><button class="lbnav" id="prev" aria-label="Previous image">‹</button><button class="lbnav" id="next" aria-label="Next image">›</button><div id="lbwrap"><img id="lbimg" alt=""><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div></div><div id="lbcap"></div></dialog>
 
@@ -871,9 +883,16 @@ function vSync() {
   dlg.classList.toggle("muted", vframe.muted || vframe.volume === 0);
 }
 function vToggle() { if (vframe.paused) vframe.play().catch(() => {}); else vframe.pause(); }
+const vflash = $("#vflash");
+function vFlash() { // the big round pause / play sign in the middle of the picture, like YouTube
+  const willPause = !vframe.paused;
+  vflash.classList.remove("go", "p", "pl"); void vflash.offsetWidth;
+  vflash.classList.add(willPause ? "p" : "pl", "go");
+}
+function vTap() { vFlash(); vToggle(); }
 function vSeek(e) { const r = vbar.getBoundingClientRect(), d = vframe.duration; if (d) vframe.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * d; vSync(); }
 ["timeupdate", "play", "pause", "volumechange", "loadedmetadata", "durationchange", "ended"].forEach(ev => vframe.addEventListener(ev, () => { vSync(); vWake(); }));
-vframe.addEventListener("click", () => { if (!vc.hidden) vToggle(); });
+vframe.addEventListener("click", () => { if (!vc.hidden) vTap(); });
 $("#vplay").addEventListener("click", vToggle);
 $("#vmute").addEventListener("click", () => { vframe.muted = !vframe.muted; if (!vframe.muted && vframe.volume === 0) vframe.volume = 1; vvol.value = vframe.muted ? 0 : vframe.volume; });
 vvol.addEventListener("input", () => { vframe.volume = +vvol.value; vframe.muted = +vvol.value === 0; });
@@ -881,14 +900,41 @@ let seeking = false;
 vbar.addEventListener("pointerdown", e => { seeking = true; vbar.setPointerCapture(e.pointerId); vSeek(e); });
 vbar.addEventListener("pointermove", e => { if (seeking) vSeek(e); });
 vbar.addEventListener("pointerup", () => { seeking = false; });
-$("#vfs").addEventListener("click", () => { const fs = document.fullscreenElement || document.webkitFullscreenElement; if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (vstage.requestFullscreen || vstage.webkitRequestFullscreen).call(vstage); });
+function vFs() { // full screen on the video stage (a <dialog> itself cannot go full screen); phones fall back to the video's own player
+  const fs = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fs) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  const rq = vstage.requestFullscreen || vstage.webkitRequestFullscreen;
+  if (rq) { const r = rq.call(vstage); if (r && r.catch) r.catch(() => {}); }
+  else if (vframe.webkitEnterFullscreen) { try { vframe.webkitEnterFullscreen(); } catch (_) {} }
+}
+function vTheater() {
+  const on = dlg.classList.toggle("theater");
+  $("#vtheater").setAttribute("aria-label", on ? "Default view (t)" : "Theater mode (t)");
+  try { localStorage.setItem("theater", on ? "1" : ""); } catch (_) {}
+}
+try { if (localStorage.getItem("theater")) { dlg.classList.add("theater"); $("#vtheater").setAttribute("aria-label", "Default view (t)"); } } catch (_) {}
+$("#vfs").addEventListener("click", vFs);
+vc.addEventListener("click", e => { if (e.detail > 0 && e.target.closest("button")) dlg.focus({preventScroll: true}); }); // after a mouse click on the player bar, F / T / space / M keep working
+$("#vtheater").addEventListener("click", vTheater);
+["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => dlg.classList.toggle("fs", (document.fullscreenElement || document.webkitFullscreenElement) === vstage)));
+let lastFs = 0;
+vframe.addEventListener("dblclick", () => { lastFs = Date.now(); vflash.classList.remove("go"); vFs(); }); // one click pauses / plays, a double click goes full screen
+let tapT = 0, tapX = 0, tapY = 0; // phones: a double tap on the picture (not on the player bar) does the same
+vframe.addEventListener("touchend", e => {
+  if (!vc.hidden || e.changedTouches.length !== 1) return;
+  const t = e.changedTouches[0], r = vframe.getBoundingClientRect(), now = Date.now();
+  if (t.clientY > r.bottom - Math.max(64, r.height * .25)) { tapT = 0; return; }
+  if (now - tapT < 320 && Math.hypot(t.clientX - tapX, t.clientY - tapY) < 40) { tapT = 0; if (now - lastFs > 400) { lastFs = now; vFs(); } e.preventDefault(); }
+  else { tapT = now; tapX = t.clientX; tapY = t.clientY; }
+}, {passive: false});
 dlg.addEventListener("mousemove", vWake);
 dlg.addEventListener("keydown", e => {
   if (vc.hidden || vframe.hidden || e.target.closest("input,#vc button,form,.dsc")) return;
   const k = e.key.toLowerCase();
-  if (k === " " || k === "k") { e.preventDefault(); vToggle(); }
+  if (k === " " || k === "k") { e.preventDefault(); vTap(); }
   else if (k === "m") $("#vmute").click();
   else if (k === "f") $("#vfs").click();
+  else if (k === "t") vTheater();
   else if (e.key === "ArrowRight") vframe.currentTime += 5;
   else if (e.key === "ArrowLeft") vframe.currentTime -= 5;
   vWake();
