@@ -711,7 +711,15 @@ filters.addEventListener("click", e => {
   render(b.dataset.c);
 });
 render("All");
-setTimeout(() => PROJECTS.forEach(p => { findMore(p); if (p.mp4) findVideos(p); }), 600);
+// The check for extra images / videos (name-2, name-3 ...) now runs only when someone shows interest in a tile (hover, touch, focus) or opens it,
+// so the page itself no longer sends dozens of requests (and 404 errors) on load. By the time of the click the answer is usually ready.
+const warm = e => {
+  const pic = e.target.closest && e.target.closest(".pic"); if (!pic) return;
+  const p = PROJECTS[+pic.dataset.i]; if (!p) return;
+  if (p.mp4) findVideos(p); else if (!(p.yt || p.link)) findMore(p);
+};
+["pointerover", "focusin"].forEach(ev => grid.addEventListener(ev, warm));
+grid.addEventListener("touchstart", warm, {passive: true});
 
 const lb = $("#lb"), lbimg = $("#lbimg"), lbcap = $("#lbcap"), lcap = $("#lcap"), prevB = $("#prev"), nextB = $("#next");
 let gal = [], gi = 0, gp = null;
