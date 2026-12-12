@@ -432,6 +432,21 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
   ]
 }
 </script>
+<script>
+/* Google Analytics 4 (measurement ID G-RK5N1EH57M). The library loads only after the page has finished loading. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag("js", new Date());
+gtag("config", "G-RK5N1EH57M");
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-RK5N1EH57M";
+    document.head.appendChild(s);
+  }, 800);
+});
+function track(name, params) { try { gtag("event", name, params || {}); } catch (_) {} }
+</script>
 </head>
 <body>
 <header class="top">
@@ -742,6 +757,14 @@ function showImg() {
   const done = () => { if (tok !== showTok) return; lbimg.src = url; lb.classList.remove("loading"); lbcap.textContent = gp.title + count; ahead(); };
   im.onload = done; im.onerror = done; im.src = url;
 }
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  const h = a.getAttribute("href") || "";
+  if (/^https?:\/\/wa\.me\//.test(h)) track("whatsapp_click", { link_location: a.closest("footer") ? "footer" : "page" });
+  else if (/^mailto:/i.test(h)) track("email_click", { link_text: a.classList.contains("bookLink") ? "book_call" : "email" });
+  else if (a.classList.contains("bookLink")) track("book_call_click");
+  else if (/instagram\.com|linkedin\.com|youtube\.com|tiktok\.com|github\.com|behance\.net|artstation\.com|x\.com|twitter\.com/.test(h)) track("social_click", { network: (h.match(/\/\/(?:www\.)?([^./]+)/) || [])[1] || "" });
+}, true);
 const info = $("#info"), infoT = $("#infoT"), infoB = $("#infoB");
 function openInfo(i) {
   const p = PROJECTS[i];
@@ -781,10 +804,12 @@ function vSlide(n) {
   vimg.hidden = true; vframe.hidden = false; const own = fineMouse.matches; vc.hidden = !own; vframe.controls = !own;
   vframe.poster = vI ? "" : vP.img; vframe.src = sl.src; vframe.play().catch(() => {}); vSync(); vWake();
 }
-vprev.addEventListener("click", () => vSlide(vI - 1));
-vnext.addEventListener("click", () => vSlide(vI + 1));
+const vTrack = () => { if (vSl && vP) track("slide_view", { project_name: vP.head || vP.title, slide_number: vI + 1, slide_label: vSl[vI].label || "" }); };
+vprev.addEventListener("click", () => { vSlide(vI - 1); vTrack(); });
+vnext.addEventListener("click", () => { vSlide(vI + 1); vTrack(); });
 function openProject(i) {
   const p = PROJECTS[i];
+  track("project_open", { project_name: p.head || p.title, project_type: p.mp4 ? "video" : p.yt ? "youtube" : p.link ? "tour" : "gallery" });
   if (p.mp4 || p.yt) setDesc(dlg, p);
   if (p.mp4) { // video stored on this site: loads only when opened
     dlg.classList.toggle("v", !!p.vertical); frame.hidden = true; vframe.hidden = false; vimg.hidden = true;
@@ -848,7 +873,7 @@ function decorate() { // projects that open a video or tour get a link to their 
     });
   });
 }
-const step = d => { gi = (gi + d + gal.length) % gal.length; showImg(); };
+const step = d => { gi = (gi + d + gal.length) % gal.length; showImg(); track("slide_view", { project_name: gp.head || gp.title, slide_number: gi + 1, slide_label: (gp.labels && gp.labels[gi]) || "" }); };
 prevB.addEventListener("click", () => step(-1));
 nextB.addEventListener("click", () => step(1));
 let tx = 0, ty = 0, tt = 0;
@@ -1109,6 +1134,7 @@ form.addEventListener("submit", async e => {
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.success === "false" || out.success === false) throw new Error(out.message || "failed");
     }
+    track("generate_lead", { form_name: "brief", service: String(data.get("service") || ""), budget: String(data.get("budget") || "") });
     form.reset(); custWrap.hidden = true; cust.required = false; syncSvc(); collapseAll(); resetFiles();
     msg.textContent = "Thank you. Your brief is on its way, and I’ll reply by email.";
   } catch (err) {
