@@ -20,9 +20,12 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Archivo, hosted on this site (SIL Open Font License; see fonts/Archivo-OFL-LICENSE.txt) */
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <!--
 SETUP (everything you edit is in the script at the bottom, inside the EDIT HERE block)
 1. Put your images in an "images" folder next to this file. Names are listed in PROJECTS (img), plus fady.jpg for the portrait.
@@ -810,6 +813,7 @@ vnext.addEventListener("click", () => { vSlide(vI + 1); vTrack(); });
 function openProject(i) {
   const p = PROJECTS[i];
   track("project_open", { project_name: p.head || p.title, project_type: p.mp4 ? "video" : p.yt ? "youtube" : p.link ? "tour" : "gallery" });
+  if (!p.link) pushHash(i);
   if (p.mp4 || p.yt) setDesc(dlg, p);
   if (p.mp4) { // video stored on this site: loads only when opened
     dlg.classList.toggle("v", !!p.vertical); frame.hidden = true; vframe.hidden = false; vimg.hidden = true;
@@ -1142,6 +1146,56 @@ form.addEventListener("submit", async e => {
   }
   sendBtn.disabled = false; sendBtn.textContent = "Send brief";
 });
+
+/* Deep links: fadykhayat.art/#project-name opens that project. The browser back button closes the viewer. */
+const slugify = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const NICE = {"a-3d-concept-animation-i-created-for-nike": "nike", "giant-burger-cgi-animation": "giant-burger", "interactive-3d-virtual-tour-vr-architectural-visualization": "vr-tour"}; // shorter links for the long titles
+const SLUGS = (() => {
+  const short = PROJECTS.map(p => slugify(String(p.head || p.title).split(/\s[|–—-]\s/)[0]));
+  return PROJECTS.map((p, i) => {
+    let s = short.filter(x => x === short[i]).length > 1 ? slugify(p.title) : short[i]; // two projects with the same start (Pinkberry) use their full titles
+    s = NICE[s] || s;
+    return s;
+  });
+})();
+let pushed = false;
+function pushHash(i) {
+  if (location.hash === "#" + SLUGS[i]) return;
+  try { history.pushState({pv: 1}, "", "#" + SLUGS[i]); pushed = true; } catch (_) {}
+}
+function viewerClosed() {
+  if (pushed) { pushed = false; try { history.back(); } catch (_) {} }
+  else if (SLUGS.includes(location.hash.slice(1))) { try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {} }
+}
+dlg.addEventListener("close", viewerClosed);
+lb.addEventListener("close", viewerClosed);
+function openFromHash() {
+  let s = ""; try { s = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+  const i = SLUGS.indexOf(s);
+  if (i < 0 || dlg.open || lb.open) return;
+  if (PROJECTS[i].link) { const t = grid.querySelector('.pic[data-i="' + i + '"]'); if (t) t.scrollIntoView({block: "center"}); return; } // a tour opens in a new tab, so just bring it into view
+  openProject(i);
+}
+window.addEventListener("popstate", () => {
+  if (dlg.open || lb.open) { pushed = false; if (dlg.open) dlg.close(); if (lb.open) lb.close(); return; }
+  openFromHash();
+});
+openFromHash();
+
+/* Structured data for search engines: the list of projects, built from the same data as the gallery */
+try {
+  const base = "https://fadykhayat.art/";
+  const ld = document.createElement("script"); ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "ItemList", "name": "Selected work by Fady Khayat",
+    "itemListElement": PROJECTS.map((p, i) => ({
+      "@type": "ListItem", "position": i + 1,
+      "item": { "@type": "CreativeWork", "@id": base + "#" + SLUGS[i], "url": base + "#" + SLUGS[i], "name": p.head || p.title, "description": p.desc,
+        "image": new URL(p.img, base).href, "genre": p.cat, "creator": {"@id": base + "#fady"} }
+    }))
+  });
+  document.head.appendChild(ld);
+} catch (_) {}
 </script>
 </body>
 </html>
