@@ -723,6 +723,17 @@ body .fld select.ph,body .msbtn .ph{color:#8a8a90}
  .grid .vcard{--r:9/16}
  .card:not(.vcard) .pic iframe{inset:auto;top:0;left:50%;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
 }
+
+
+/* ===== GLASS: project grid side space taken from design-preview.html (content stops at 1500px wide and is centred); the cards themselves are unchanged ===== */
+.grid{max-width:calc(1500px + 2 * var(--pad));margin-left:auto;margin-right:auto}
+
+/* ===== GLASS: space between the projects, 16px both ways, desktop only ===== */
+@media (min-width:761px){
+ .grid{--rg:16px;gap:0 16px}
+ .card{flex-basis:calc(50% - 8px)}
+ .grid .vcard{flex-basis:calc(33.333% - 10.67px)}
+}
 </style>
 <script type="application/ld+json">
 {
