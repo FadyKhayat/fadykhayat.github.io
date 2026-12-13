@@ -704,6 +704,25 @@ body #bookBtn,body #briefBtn{background:#f2f2f0;color:#0a0a0b;border:1px solid #
 /* ===== GLASS: About on desktop also keeps the original alignment (text starts level with the top of the photo) ===== */
 .aC .about .panel{align-items:start}
 .aC .about .txt>p:first-child{margin-top:-.38em}
+
+/* ===== GLASS: Send a brief text (Option A): white labels, smaller box text, soft-grey placeholders; the project-type button matches the other boxes ===== */
+body .fld label{color:#f2f2f0}
+body .fld input,body .fld select,body .fld textarea,body .msbtn{font-size:13px}
+body .fld ::placeholder{color:#8a8a90;opacity:1}
+body .fld select.ph,body .msbtn .ph{color:#8a8a90}
+@media (max-width:760px){body .fld input,body .fld select,body .fld textarea,body .msbtn{font-size:11.5px}}
+
+/* ===== GLASS: project-type dropdown shows each group title once (the repeated title inside the open group is hidden) ===== */
+.msgt{display:none}
+
+/* ===== GLASS: vertical (1080x1920) project cards keep their width but are taller, 9:16, so the whole vertical video shows ===== */
+.grid .vcard{--r:9/16}
+.vcard .pic iframe{height:100%;top:0}
+
+/* ===== GLASS: wide project cards are taller too (4:3, same width); the cover or video is centred and fills the frame, only the sides are trimmed ===== */
+.grid{--r:4/3}
+.grid .vcard{--r:9/16}
+.card:not(.vcard) .pic iframe{inset:auto;top:0;left:50%;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">
 {
