@@ -715,14 +715,14 @@ body .fld select.ph,body .msbtn .ph{color:#8a8a90}
 /* ===== GLASS: project-type dropdown shows each group title once (the repeated title inside the open group is hidden) ===== */
 .msgt{display:none}
 
-/* ===== GLASS: vertical (1080x1920) project cards keep their width but are taller, 9:16, so the whole vertical video shows ===== */
+/* ===== GLASS: vertical cards are 9:16 on desktop and phone; wide cards stay 16:9 on desktop and are 4:3 on the phone only ===== */
 .grid .vcard{--r:9/16}
 .vcard .pic iframe{height:100%;top:0}
-
-/* ===== GLASS: wide project cards are taller too (4:3, same width); the cover or video is centred and fills the frame, only the sides are trimmed ===== */
-.grid{--r:4/3}
-.grid .vcard{--r:9/16}
-.card:not(.vcard) .pic iframe{inset:auto;top:0;left:50%;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
+@media (max-width:760px){
+ .grid{--r:4/3}
+ .grid .vcard{--r:9/16}
+ .card:not(.vcard) .pic iframe{inset:auto;top:0;left:50%;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
+}
 </style>
 <script type="application/ld+json">
 {
