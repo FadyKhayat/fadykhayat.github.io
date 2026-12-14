@@ -799,6 +799,10 @@ body .fld select.ph,body .msbtn .ph{color:#8a8a90}
 @media (max-width:760px){
  #filters button,#services .svc b{box-sizing:border-box;height:31px;padding:0 .9em;display:inline-flex;align-items:center;justify-content:center;font-size:.56rem;letter-spacing:.06em;line-height:1.15;white-space:nowrap}
 }
+/* budget dropdown uses the same glass panel and rows as Project type */
+.bopt i{display:none}
+#bsPanel{max-height:none;overflow:visible}
+.msgh.bopt[aria-selected=true]{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
 </style>
 <script type="application/ld+json">
 {
@@ -915,7 +919,7 @@ function track(name, params) { try { gtag("event", name, params || {}); } catch 
           <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="fld"><label for="f-co">Company or brand (optional)</label><input id="f-co" name="company" autocomplete="organization" placeholder="Business or brand"></div>
           <div class="fld"><label id="svcLbl">Project type (select all that apply)</label><div class="ms" id="ms"><button type="button" class="msbtn" id="msBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="svcLbl msBtn"><span id="msTxt" class="ph">Select a project type</span></button><div class="mspanel" id="msPanel" hidden></div><input type="hidden" name="service" id="f-svc"></div></div>
-          <div class="fld"><label for="f-bud">Estimated budget</label><select id="f-bud" name="budget"><option value="" disabled selected>Select a range</option></select></div>
+          <div class="fld"><label id="budLbl">Estimated budget</label><div class="ms" id="bs"><button type="button" class="msbtn" id="bsBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="budLbl bsBtn"><span id="bsTxt" class="ph">Select a range</span></button><div class="mspanel" id="bsPanel" role="listbox" aria-labelledby="budLbl" hidden></div><select id="f-bud" name="budget" style="display:none" tabindex="-1" aria-hidden="true"><option value="" disabled selected>Select a range</option></select></div></div>
           <div class="fld"><label for="f-dl">Deadline or timeline</label><input id="f-dl" name="deadline" placeholder="3 weeks, or 15 Jan"></div>
           <div class="fld full" id="custWrap" hidden><label for="f-cust">Your budget</label><input id="f-cust" name="custom_budget" placeholder="For example: $7,500 or €6,850"></div>
           <div class="fld full"><label for="f-det">Project brief</label><textarea id="f-det" name="details" required placeholder="What are we making, who is it for, and where will it be used?"></textarea></div>
@@ -1509,7 +1513,27 @@ function fillBudget() {
   if (keep) keep.selected = true; else ph.selected = true;
   budget.classList.toggle("ph", !budget.value);
   budget.dispatchEvent(new Event("change"));
+  drawBud();
 }
+const bsBtn = $("#bsBtn"), bsTxt = $("#bsTxt"), bsPanel = $("#bsPanel");
+function setBud(open) { bsPanel.hidden = !open; bsBtn.setAttribute("aria-expanded", open); }
+function drawBud() {
+  bsPanel.innerHTML = "";
+  [...budget.options].filter(o => !o.disabled).forEach(o => {
+    const row = document.createElement("div"); row.className = "msrow one";
+    const b = document.createElement("button"); b.type = "button"; b.className = "msgh bopt"; b.setAttribute("role", "option");
+    b.setAttribute("aria-selected", o.selected ? "true" : "false");
+    b.innerHTML = '<span class="gn"></span>'; b.querySelector(".gn").textContent = o.textContent;
+    b.addEventListener("click", () => { budget.value = o.value || o.textContent; budget.dispatchEvent(new Event("change")); setBud(false); bsBtn.focus(); });
+    row.appendChild(b); bsPanel.appendChild(row);
+  });
+  const cur = budget.selectedOptions[0];
+  bsTxt.className = budget.value ? "" : "ph"; bsTxt.textContent = budget.value ? cur.textContent : "Select a range";
+}
+bsBtn.addEventListener("click", () => { if (bsPanel.hidden) setPanel(false); setBud(bsPanel.hidden); });
+msBtn.addEventListener("click", () => { if (!msPanel.hidden) setBud(false); });
+document.addEventListener("click", e => { if (!$("#bs").contains(e.target)) setBud(false); });
+$("#bs").addEventListener("keydown", e => { if (e.key === "Escape") { setBud(false); bsBtn.focus(); } });
 function syncSvc() {
   const sel = boxes().filter(b => b.checked).map(b => b.value);
   svcHidden.value = sel.join(", ");
@@ -1522,7 +1546,7 @@ msPanel.addEventListener("change", syncSvc);
 applyCopy();
 phoneMQ.addEventListener("change", applyCopy);
 budget.addEventListener("change", () => {
-  budget.classList.toggle("ph", !budget.value);
+  budget.classList.toggle("ph", !budget.value); drawBud();
   const on = budget.value === "Custom amount";
   custWrap.hidden = !on; cust.required = on;
   if (on) cust.focus();
