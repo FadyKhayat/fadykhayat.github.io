@@ -764,7 +764,33 @@ body .fld select.ph,body .msbtn .ph{color:#8a8a90}
 /* ===== GLASS: footer copyright sits on the same line as the name, in the glass bar (desktop and phone) ===== */
 .fB .foot-in,.foot-in{align-items:baseline}
 /* desktop nav: short centred glass pill (Option A) */
-@media (min-width:761px){.top{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);gap:4.5rem;padding:.7rem 1.8rem}}
+@media (min-width:761px){.top{font-size:16px;left:50%;right:auto;transform:translateX(-50%);width:56.25em;box-sizing:border-box;max-width:calc(100% - 2rem);gap:2em;padding:.7em 1.8em;top:.9em}
+ .top .brand{font-size:1.5em} .top nav{gap:1.75em} .top nav a{font-size:.8125em}}
+/* scales smoothly 1366 -> 1920, then keeps the exact same proportions on every bigger screen (reference: 2560 wide) */
+@media (min-width:2560px){.top{font-size:.625vw}}
+/* ===== GLASS: the whole site keeps exactly the same proportions on every desktop screen from 1920 up (reference: 2560 wide = 1rem is 16px).
+   1366 -> 1920 shrinks smoothly, laptops below 1366 stay as they are, phones are not touched ===== */
+@media (min-width:2560px){html{font-size:.625vw}}
+@media (min-width:761px){
+ .grid{--rg:1rem;gap:0 1rem}
+ .card{flex-basis:calc(50% - .5rem)}
+ .grid .vcard{flex-basis:calc(33.333% - .667rem)}
+ body #filters{margin-top:1.78125rem}
+ body #services h2{margin-bottom:1.78125rem}
+ body.aC .about h2,body .about h2{margin-bottom:1.78125rem}
+ body .brief h2{margin-bottom:1.43125rem}
+ .about{max-width:calc(56.25rem + 2*var(--pad));grid-template-columns:minmax(0,20rem) minmax(0,1fr)}
+ .aC .about .panel{grid-template-columns:minmax(0,20rem) minmax(0,1fr)}
+ .brief,.foot-in{max-width:56.25rem}
+ .ico{width:2.875rem;height:2.875rem}.ico svg{width:1.25rem;height:1.25rem}.ico.txt{border-radius:1.4375rem}
+ .mailsm svg{width:.9375rem;height:.9375rem}
+ body .fld input,body .fld select,body .fld textarea,body .ms,body .msbtn{font-size:.8125rem}
+ .msgh,.fld label.msopt.solo{font-size:.8333rem}
+ .mspanel{margin-top:.25rem}.msrow{gap:.375rem;padding:.375rem .375rem 0}.msbody{padding:.375rem .375rem 0}.msitems,.fld label.msopt.solo{margin-bottom:.375rem}
+ dialog{width:min(62.5rem,94vw)}
+ #info{width:min(40rem,92vw)}
+ #vc .vbar{height:.1875rem}#vc .vbar:hover{height:.3125rem}#vc .vvol input{height:.1875rem}
+}
 </style>
 <script type="application/ld+json">
 {
