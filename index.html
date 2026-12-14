@@ -415,6 +415,381 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 @media (max-width:760px){.fld label.upbtn{font-size:.62rem;padding:.55rem .9rem;letter-spacing:.08em}.uplist,.uphelp{font-size:.72rem}.upclr{font-size:.72rem}}
 @media (max-width:760px){.btn.fsz,.fld label.upbtn.fsz{width:109px;height:36px;padding:0 .25rem;font-size:.62rem;letter-spacing:.08em;line-height:1.15;white-space:normal}}
 @media (orientation:landscape) and (max-height:600px){.stage{height:56.25vw}} /* a phone held sideways shows the whole 16:9 showreel, not a cropped slice */
+
+/* ===================== GLASS STYLE (grid + filters) ===================== */
+.grid{--cr:1.5rem;--in:.6rem;--rg:1.25rem;gap:0 14px}
+.card{position:relative;flex-basis:calc(50% - 7px)}
+.grid .vcard{flex-basis:calc(33.333% - 9.34px)}
+.card figcaption{padding:0}
+.card figcaption h3{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.more{display:block;margin:.65rem auto 0;width:max-content}
+.pic{border-radius:var(--cr);box-shadow:0 1rem 2.6rem rgba(0,0,0,.45);isolation:isolate;transform:translateZ(0)}
+.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3);pointer-events:none;z-index:7}
+/* dock = arrow + glass plate; it grows upward when the description opens */
+.pic .pdock{position:absolute;z-index:6;left:var(--in);right:var(--in);bottom:var(--in);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pic .pdock>*{pointer-events:auto}
+.pic .plate{width:100%;border-radius:calc(var(--cr) - var(--in));padding:.4rem .4rem .4rem .95rem;text-align:left;background:rgba(18,18,22,.36);-webkit-backdrop-filter:blur(1.2rem) saturate(1.7);backdrop-filter:blur(1.2rem) saturate(1.7);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:background .3s}
+.pic:hover .plate{background:rgba(30,30,36,.46)}
+.pic.popen .plate,.pic.popen:hover .plate{background:rgba(14,14,18,.76)}
+.pic .pwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.pic.popen .pwrap{grid-template-rows:1fr}
+.pic .ppan{position:static;transform:none;max-height:none;min-height:0;overflow:hidden;padding:0;background:none;color:#e8e8e8;font-size:.72rem;line-height:1.45;cursor:pointer}
+.pic .ppan p{margin:.15rem 0 .35rem;color:#ececec}
+
+.pic .prow{display:flex;align-items:center;gap:.7rem;min-height:2.2rem}
+.pic .ttl{flex:1;min-width:0;font-weight:700;font-size:1.02rem;line-height:1.25;color:#fff}
+.pic .ttl .nw{white-space:nowrap}
+.pic .plate .cta.ic{position:static;flex:none;width:2.2rem;height:2.2rem;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:#fff;transition:background .2s}
+.pic:hover .plate .cta.ic{background:rgba(255,255,255,.26)}
+.pic .plate .cta.ic svg{width:1.05rem;height:1.05rem;fill:currentColor;display:block;filter:none}
+.pic .pdock .ptog{position:static;flex:none;margin:0 0 .35rem;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(18,18,22,.4);-webkit-backdrop-filter:blur(1rem) saturate(1.6);backdrop-filter:blur(1rem) saturate(1.6);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.pic .pdock .ptog svg{width:1.2rem;height:1.2rem;filter:none}
+/* filters as glass pills (same buttons, same order, same behaviour) */
+.filters{gap:.5rem}
+.filters button{padding:.6rem 1.05rem;border-radius:99px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);color:#d0d0d0;font-size:.75rem;letter-spacing:.12em;white-space:nowrap}
+.filters button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#111;font-weight:700;border-color:transparent}
+.filters button:hover{color:#fff}.filters button[aria-pressed=true]:hover{color:#111}
+@media (max-width:760px){
+  .grid{--cr:.85rem;--in:.28rem;--rg:.7rem;gap:0 7px}
+  .card{flex-basis:calc(50% - 3.5px)}
+  .grid .vcard{flex-basis:calc(33.333% - 4.67px)}
+  .more{margin-top:.4rem}
+  .pic .plate{padding:.16rem .16rem .16rem .45rem}
+  .pic .prow{gap:.3rem;min-height:1.3rem}
+  .pic .ttl{font-size:.55rem;line-height:1.18}
+  .pic .plate .cta.ic{width:1.3rem;height:1.3rem}
+  .pic .plate .cta.ic svg{width:.64rem;height:.64rem}
+  .pic .ppan{padding:0;font-size:.54rem;line-height:1.4}
+  .pic .ppan p{margin:.1rem 0 .25rem}
+  .pic .pdock .ptog{width:1.3rem;height:1.3rem;margin-bottom:.22rem}
+  .pic .pdock .ptog svg{width:.82rem;height:.82rem}
+  .grid .vcard .ttl{font-size:.47rem;line-height:1.15}
+  .grid .vcard .plate{padding:.14rem .14rem .14rem .36rem}
+  .grid .vcard .prow{gap:.2rem;min-height:1.1rem}
+  .grid .vcard .plate .cta.ic{width:1.1rem;height:1.1rem}
+  .grid .vcard .plate .cta.ic svg{width:.54rem;height:.54rem}
+  .grid .vcard .pdock .ptog{width:1.15rem;height:1.15rem}
+  .filters{gap:.28rem}
+  .filters button{padding:.36rem .55rem;font-size:.54rem;letter-spacing:.04em}
+}
+
+/* ===================== GLASS: round two ===================== */
+/* original typography restored (sizes, letter-spacing, weight) */
+.pic .ttl{font-size:1.15rem;font-weight:700;line-height:1.3}
+.pic .ppan{font-size:.66rem;line-height:1.45}
+.filters button{font-size:.8125rem;letter-spacing:.14em;font-weight:inherit}
+.filters button[aria-pressed=true]{font-weight:inherit}
+@media (max-width:760px){
+  .pic .ttl{font-size:.55rem;line-height:1.18}
+  .grid .vcard .ttl{font-size:.47rem;line-height:1.15}
+  .pic .ppan{font-size:.5rem;line-height:1.4}
+  .filters button{font-size:.62rem;letter-spacing:.08em}
+}
+/* one glass material for every round button */
+.pic .pdock .ptog,.pic .plate .cta.ic,.lbnav,#lfs,#vc button,.dsc .dtog::before,dialog form button::before{
+  background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.14),0 .3rem 1rem rgba(0,0,0,.38);
+  -webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9)}
+.pic .pdock .ptog:hover,.pic .plate .cta.ic:hover,.lbnav:hover,#lfs:hover,#vc button:hover{background:linear-gradient(145deg,rgba(255,255,255,.46),rgba(255,255,255,.12) 52%,rgba(255,255,255,.26)),rgba(20,20,26,.30)}
+.pic:hover .plate .cta.ic{background:linear-gradient(145deg,rgba(255,255,255,.46),rgba(255,255,255,.12) 52%,rgba(255,255,255,.26)),rgba(20,20,26,.30)}
+/* icons optically centred in their circles (measured) */
+.pic .plate .k-play svg{transform:translate(-.016rem,-.02rem)}
+.pic .plate .k-view svg{transform:translate(.009rem,-.043rem)}
+.pic .plate .k-open svg{transform:translate(.022rem,.006rem)}
+/* hover: the lift and zoom are back */
+@media (hover:hover){
+  .card{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .card:hover{transform:translateY(-6px) scale(1.012)}
+  .pic img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .3s,opacity .5s}
+  .pic iframe.pv{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+  .pic video.pvv{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .pic:hover img,.pic:hover iframe.pv,.pic:hover video.pvv{transform:scale(1.05)}
+}
+/* inside the project */
+.lbnav{box-sizing:border-box;width:2.8rem;height:2.8rem;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;line-height:0;color:#fff;text-shadow:none}
+.lbnav::after{content:"";position:absolute;inset:-.4rem}
+.lbnav svg{width:1.5rem;height:1.5rem;fill:currentColor;display:block;pointer-events:none}
+#prev svg,#vprev svg{transform:translateX(-.02rem)}#next svg,#vnext svg{transform:translateX(.02rem)}
+.dsc .dtog{background:none;color:#fff}
+.dsc .dtog::before{content:"";position:absolute;left:50%;top:50%;width:2.4rem;height:2.4rem;margin:-1.2rem 0 0 -1.2rem;border-radius:50%;z-index:0}
+.dsc .dtog svg{position:relative;z-index:1;filter:none}
+dialog form button{color:#fff}
+dialog form button::before{width:2.2rem;height:2.2rem;margin:-1.1rem 0 0 -1.1rem;border-radius:50%}
+dialog form button:hover::before,dialog form button:focus-visible::before,dialog form button:active::before{background:linear-gradient(145deg,rgba(255,255,255,.46),rgba(255,255,255,.12) 52%,rgba(255,255,255,.26)),rgba(20,20,26,.30)}
+#lfs{filter:none;color:#fff}
+#vc button{color:#fff}
+/* hero */
+.top{top:.9rem;left:.9rem;right:.9rem;padding:.7rem 1.5rem;border-radius:99px;background:rgba(18,18,22,.30);-webkit-backdrop-filter:blur(1.4rem) saturate(1.7);backdrop-filter:blur(1.4rem) saturate(1.7);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 .6rem 2.4rem rgba(0,0,0,.3)}
+.stage .btn{border-radius:99px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(1.1rem) saturate(1.6);backdrop-filter:blur(1.1rem) saturate(1.6);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 .5rem 1.8rem rgba(0,0,0,.3);color:#fff}
+.stage .btn:hover{background:#fff;color:var(--bg);border-color:#fff}
+.stage .btn.bookLink{background:rgba(255,255,255,.9);color:var(--bg);border-color:transparent}
+.stage .btn.bookLink:hover{background:#fff}
+@media (max-width:760px){.top{top:.45rem;left:.45rem;right:.45rem;padding:.45rem .9rem}}
+
+/* while the description is open, only the description (and the arrow) shows: no title, no icon button */
+.pic.popen .prow{display:none}
+.pic.popen .plate{padding-top:.55rem;padding-bottom:.55rem}
+.pic.popen .ppan p:first-child{margin-top:0}.pic.popen .ppan p:last-child{margin-bottom:0}
+@media (max-width:760px){.pic.popen .plate{padding:.3rem .3rem .3rem .45rem}}
+
+/* viewer description sheet: same liquid glass as the cover description */
+.dsc .dpanel{left:.6rem;right:.6rem;bottom:.6rem;border-radius:1.5rem;border:1px solid rgba(255,255,255,.22);background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09)),rgba(14,14,18,.76);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 28px rgba(0,0,0,.45);padding:1.3rem 1.6rem 3.6rem;transform:translateY(calc(100% + 1rem))}
+.dsc .dpanel h3{color:#fff}
+.dsc .dpanel p,.dsc .dpanel .dbody{color:#ececec}
+#dlg .dsc.open .dtog{bottom:.85rem}
+#lbwrap .dsc .dtog{bottom:.25rem}
+#lbwrap .dsc.open .dtog{bottom:.85rem}
+@media (max-width:760px){
+  .dsc .dpanel{left:.4rem;right:.4rem;bottom:.4rem;border-radius:1.1rem;padding:.9rem 1rem 3.1rem;max-height:46vh}
+  #dlg .dsc.open .dtog,#lbwrap .dsc.open .dtog{bottom:.6rem}
+}
+
+/* iOS-safe centering: circle and icon are positioned from the exact middle, not via button grid/flex */
+dialog form button::before{left:.5rem;right:.5rem;top:.5rem;bottom:.5rem;width:auto;height:auto;margin:0}
+dialog form button svg{position:absolute;left:50%;top:50%;margin:-.6rem 0 0 -.6rem;width:1.2rem;height:1.2rem}
+.dsc .dtog::before{left:.2rem;right:.2rem;top:.2rem;bottom:.2rem;width:auto;height:auto;margin:0}
+.dsc .dtog svg{position:absolute;left:50%;top:50%;margin:-.8rem 0 0 -.8rem}
+@media (max-width:760px){.dsc .dtog svg{margin:-.7rem 0 0 -.7rem}}
+
+/* ===== GLASS: Services (pills, same 4 rows, order and wording) ===== */
+#services{position:relative;padding-bottom:3rem}
+#services>*{position:relative;z-index:1}
+#services .svc{display:flex;justify-content:center;align-items:center;gap:.7rem;margin:0 auto .8rem;max-width:none;white-space:normal;color:#fff!important}
+#services .svc span{display:none}
+#services .svc b{display:inline-block;padding:.62em 1.35em;border-radius:99px;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);transition:transform .25s}
+@media (hover:hover){#services .svc b:hover{transform:translateY(-3px) scale(1.03)}}
+@media (max-width:760px){
+ #services .svc{gap:.3rem;margin-bottom:.5rem}
+ #services .svc b{padding:.55em .85em;font-size:clamp(.5rem,2.75vw,.74rem);letter-spacing:.02em}
+}
+
+/* ===== GLASS: About me (option C): photo and text together in one glass panel, panel edges = form edges ===== */
+.aC .about{display:block}
+.aC .about h2{margin-bottom:2.2rem}
+.aC .about .panel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(1.4rem,4vw,2.6rem);align-items:center;padding:1.6rem;border-radius:1.9rem;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 34px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9)}
+.aC .about .tile{border-radius:1.2rem}
+.aC .about .txt p{color:#e6e6ea;max-width:none}
+.aC .about .txt>p:first-child{margin-top:0}
+.aC .about .txt p:last-child{margin-bottom:0}
+@media (max-width:760px){
+ .aC .about h2{margin-bottom:.9rem}
+ .aC .about .panel{grid-template-columns:34% 1fr;gap:.6rem;padding:.5rem;border-radius:1rem}
+ .aC .about .tile{border-radius:.6rem}
+}
+
+
+/* About options A / B (body class aA / aB): original grid layout, glass photo frame; B also puts the text in a glass panel */
+.panel{display:contents}
+.aC .about .panel{display:grid}
+.aA .txt>p:first-child,.aB .txt>p:first-child{margin-top:-.38em}
+.aA .txt p,.aB .txt p{max-width:62ch;margin:0 0 1.25rem}
+.aA .tile,.aB .tile{box-sizing:border-box;border-radius:1.9rem;border:1px solid rgba(255,255,255,.28);position:relative;box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.aA .tile::before,.aB .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 .5rem rgba(255,255,255,.10);pointer-events:none}
+.aA .tile::after,.aB .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.22),transparent 38%);pointer-events:none;mix-blend-mode:screen}
+.aB .txt{padding:1.7rem 1.9rem .6rem;border-radius:1.9rem;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 34px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9)}
+.aB .txt p{color:#e6e6ea}
+.aB .txt>p:first-child{margin-top:0}
+@media (max-width:760px){
+ .aA .tile,.aB .tile{border-radius:1rem}
+ .aA .tile::before,.aB .tile::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 .25rem rgba(255,255,255,.10)}
+ .aB .txt{padding:.7rem .75rem .1rem;border-radius:1rem}
+ .aA .txt p,.aB .txt p{font-size:.76rem;line-height:1.5;margin-bottom:.8rem}
+}
+/* ===== GLASS: Services option D: 4-column glass cards with a description (body class sD); draft wording ===== */
+.svcCards{display:none}
+.sD #services .svc{display:none}
+.sD .svcCards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:min(95rem,100%);margin:0 auto;padding:0 .4rem}
+.svcCards .cd{box-sizing:border-box;padding:1.6rem 1.6rem 1.7rem;min-height:12.5rem;border-radius:1.8rem;text-align:left;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 8px 28px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9);transition:transform .25s}
+.svcCards .cd:last-child{grid-column:span 2}
+@media (hover:hover){.svcCards .cd:hover{transform:translateY(-4px) scale(1.012)}}
+.svcCards .cd h3{margin:0 0 .7rem;font-size:1.3rem;line-height:1.2;font-weight:700;text-transform:uppercase;color:#fff}
+.svcCards .cd p{margin:0;max-width:none;font-size:.95rem;line-height:1.55;color:#d9d9de}
+@media (max-width:760px){
+ .sD .svcCards{gap:.3rem;padding:0}
+ .svcCards .cd{padding:.55rem .5rem .6rem;min-height:0;border-radius:.7rem}
+ .svcCards .cd h3{font-size:.5rem;margin-bottom:.3rem}
+ .svcCards .cd p{font-size:.42rem;line-height:1.4}
+}
+/* ===== GLASS: Brief form options (applied only when <body> has class bA or bB; the live page uses bB) ===== */
+/* shared glass fields (A and B) */
+.bA .fld input,.bA .fld select,.bA .fld textarea,.bA .msbtn,.bB .fld input,.bB .fld select,.bB .fld textarea,.bB .msbtn{border-radius:1rem;background-color:rgba(30,30,38,.55);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px rgba(0,0,0,.22)}
+.bA .fld input:focus,.bA .fld select:focus,.bA .fld textarea:focus,.bA .msbtn:focus-visible,.bB .fld input:focus,.bB .fld select:focus,.bB .fld textarea:focus,.bB .msbtn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px;border-color:rgba(255,255,255,.5)}
+.bA .msbtn.err,.bB .msbtn.err{border-color:#c0504d}
+/* dropdown panel */
+.bA .mspanel,.bB .mspanel{border-radius:1.3rem;border:1px solid rgba(255,255,255,.28);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(16,16,22,.96);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 44px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);padding-bottom:.4rem}
+.bA .msgh,.bB .msgh{border-radius:.9rem;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.bA .msgh:hover,.bB .msgh:hover,.bA .fld label.msopt:hover,.bB .fld label.msopt:hover{background:rgba(255,255,255,.12)}
+.bA .msgh[aria-expanded=true],.bB .msgh[aria-expanded=true]{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
+.bA .fld label.msopt.solo,.bB .fld label.msopt.solo{border-radius:.9rem;border:1px solid rgba(255,255,255,.18)}
+.bA .fld label.msopt,.bB .fld label.msopt{border-radius:.7rem}
+/* buttons */
+.bA .btn.fsz,.bB .btn.fsz,.bA .fld label.upbtn,.bB .fld label.upbtn{border-radius:99px}
+.bA .btn.fsz.solid,.bB .btn.fsz.solid{background:#f2f2f0;color:#0a0a0b;border-color:#f2f2f0;box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(0,0,0,.35)}
+.bA .fld label.upbtn,.bB .fld label.upbtn{border:1px solid rgba(255,255,255,.3);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 55%,rgba(255,255,255,.12)),rgba(20,20,26,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bA .fld label.upbtn:hover,.bB .fld label.upbtn:hover{background:#f2f2f0;color:#0a0a0b}
+.bA .uplist .chip,.bB .uplist .chip{border-radius:.8rem;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07)}
+/* option B: the fields sit inside one glass panel, edges = the form width */
+.bB #briefForm,.bB #contact form{padding:1.6rem;border-radius:1.9rem;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 52%,rgba(255,255,255,.16)),rgba(20,20,26,.36);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 34px rgba(0,0,0,.4)}
+.bB .fld input,.bB .fld select,.bB .fld textarea,.bB .msbtn{background-color:rgba(10,10,14,.42)}
+@media (max-width:760px){
+ .bA .fld input,.bA .fld select,.bA .fld textarea,.bA .msbtn,.bB .fld input,.bB .fld select,.bB .fld textarea,.bB .msbtn{border-radius:.7rem}
+ .bB #contact form{padding:.6rem;border-radius:1rem}
+ .bA .mspanel,.bB .mspanel{border-radius:1rem}
+ .bA .msgh,.bB .msgh{border-radius:.6rem}
+}
+
+/* ===== GLASS: Footer (option B), active with body class fB ===== */
+/* icons: glass circles (A and B) */
+.fA .ico,.fB .ico{border:1px solid rgba(255,255,255,.26);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);transition:transform .25s,background .25s,color .25s}
+@media (hover:hover){.fA .ico:hover,.fB .ico:hover{transform:translateY(-3px) scale(1.06)}}
+.fA .ico:hover,.fB .ico:hover,.fA .ico:focus-visible,.fB .ico:focus-visible{background:#f2f2f0;color:#0a0a0b;border-color:#fff}
+/* B: footer text inside one glass bar, edges = form width */
+.fB .foot{border-top:0;padding-top:0}
+.fB .foot-in{box-sizing:border-box;padding:1.5rem 1.9rem;border-radius:1.9rem;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 52%,rgba(255,255,255,.16)),rgba(20,20,26,.36);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 34px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9);align-items:center}
+.fB .foot-in p{margin:.2rem 0 0}
+@media (max-width:760px){.fB .foot-in{padding:.7rem .8rem;border-radius:1rem}}
+
+/* ===== GLASS: one shared material for every glass button, bar and plate, top to bottom ===== */
+.top,.stage .btn:not(.bookLink),.filters button:not([aria-pressed=true]),.pic .plate{background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9)}
+.top{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 8px 30px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px) saturate(1.9);backdrop-filter:blur(18px) saturate(1.9)}
+.pic .plate{-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9)}
+.pic.popen .plate{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 52%,rgba(255,255,255,.12)),rgba(14,14,18,.72)}
+.stage .btn.bookLink,.filters button[aria-pressed=true]{background:#f2f2f0;color:#0a0a0b;border:1px solid #f2f2f0;box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(0,0,0,.35)}
+@media (hover:hover){.stage .btn:not(.bookLink):hover,.filters button:not([aria-pressed=true]):hover{background:#f2f2f0;color:#0a0a0b;border-color:#fff}}
+.pic .pdock .ptog,.pic .plate .cta.ic,.lbnav,#lfs,#vc button{border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 22px rgba(0,0,0,.35)}
+
+/* ===== GLASS: even spacing between sections (one gap, --sec, everywhere) ===== */
+#services{padding-bottom:0}
+#services .svc:last-of-type{margin-bottom:0}
+
+/* ===== GLASS: Book a call + Send brief are glass at rest (also after a tap), white only on hover ===== */
+body .stage .btn.bookLink,body #bookBtn,body #briefBtn{background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);color:#fff;border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9)}
+body .stage .btn,body .filters button,body #bookBtn,body #briefBtn,body .fld label.upbtn,body .ico,body .pic .pdock .ptog,body .lbnav,body #lfs,body #vc button{transition:transform .25s,background .25s,color .25s,border-color .25s}
+
+/* ===== GLASS: one hover for everything clickable: fills white, dark text/icon, small lift (mouse only) ===== */
+@media (hover:hover){
+ body .stage .btn:hover,body .filters button:not([aria-pressed=true]):hover,body #bookBtn:hover,body #briefBtn:hover,body .fld label.upbtn:hover,body .ico:hover,body .pic .pdock .ptog:hover,body .lbnav:hover,body #lfs:hover,body #vc button:hover{background:#f2f2f0;color:#0a0a0b;border-color:#fff;transform:translateY(-3px) scale(1.03)}
+ body .ico:hover,body .pic .pdock .ptog:hover,body .lbnav:hover,body #lfs:hover{transform:translateY(-3px) scale(1.06)}
+ body .filters button[aria-pressed=true]:hover{transform:translateY(-3px) scale(1.03)}
+ body dialog form button:hover{color:#0a0a0b}
+ body dialog form button:hover::before,body .dsc .dtog:hover::before{background:#f2f2f0}
+ body .dsc .dtog:hover{color:#0a0a0b}
+ body .lbnav:hover{transform:translateY(-50%) scale(1.06)}
+}
+/* touch: a tap never leaves a white or lifted state behind */
+@media (hover:none){
+ body .stage .btn:hover,body #bookBtn:hover,body #briefBtn:hover,body .fld label.upbtn:hover{transform:none}
+}
+@media (hover:hover){body .stage .btn.bookLink:hover{background:#f2f2f0}}
+
+/* ===== GLASS: call-to-action buttons (Book a 30 min call, Send brief) are the only solid white buttons; hover turns them glass ===== */
+body #bookBtn,body #briefBtn{background:#f2f2f0;color:#0a0a0b;border:1px solid #f2f2f0;box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (hover:hover){
+ body #bookBtn:hover,body #briefBtn:hover{background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 52%,rgba(255,255,255,.18)),rgba(20,20,26,.30);color:#fff;border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 22px rgba(0,0,0,.35);transform:translateY(-3px) scale(1.03)}
+}
+
+/* ===== GLASS: contact icons sit exactly midway between the form and the footer bar ===== */
+.direct{margin:0}
+.direct .icons{margin:calc(var(--sec) * .75) 0 0}
+.foot{margin-top:calc(var(--sec) * .75)}
+
+/* ===== GLASS: About on phone keeps the original layout (photo left, text right, text starts level with the top of the photo) ===== */
+@media (max-width:760px){
+ .aC .about .panel{align-items:start;gap:.4rem 1rem;padding:.8rem;border-radius:1.2rem}
+ .aC .about .txt>p:first-child{margin-top:-.38em}
+}
+
+/* ===== GLASS: About on desktop also keeps the original alignment (text starts level with the top of the photo) ===== */
+.aC .about .panel{align-items:start}
+.aC .about .txt>p:first-child{margin-top:-.38em}
+
+/* ===== GLASS: Send a brief text (Option A): white labels, smaller box text, soft-grey placeholders; the project-type button matches the other boxes ===== */
+body .fld label{color:#f2f2f0}
+body .fld input,body .fld select,body .fld textarea,body .msbtn{font-size:13px}
+body .fld ::placeholder{color:#8a8a90;opacity:1}
+body .fld select.ph,body .msbtn .ph{color:#8a8a90}
+@media (max-width:760px){body .fld input,body .fld select,body .fld textarea,body .msbtn{font-size:11.5px}}
+
+/* ===== GLASS: project-type dropdown shows each group title once (the repeated title inside the open group is hidden) ===== */
+.msgt{display:none}
+
+/* ===== GLASS: vertical cards are 9:16 on desktop and phone; wide cards stay 16:9 on desktop and are 4:3 on the phone only ===== */
+.grid .vcard{--r:9/16}
+.vcard .pic iframe{height:100%;top:0}
+@media (max-width:760px){
+ .grid{--r:4/3}
+ .grid .vcard{--r:9/16}
+ .card:not(.vcard) .pic iframe{inset:auto;top:0;left:50%;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
+}
+
+
+/* ===== GLASS: project grid scales with the screen: from 1920px up the margins are 15% of the width on each side, so the layout looks the same on 1920 / 4K / 5K; smaller screens (laptops) get smaller margins, down to the normal page padding ===== */
+.grid{max-width:none;padding-left:clamp(var(--pad),calc(48px + (100vw - 1440px) * .5),15vw);padding-right:clamp(var(--pad),calc(48px + (100vw - 1440px) * .5),15vw)}
+
+/* ===== GLASS: space between the projects, 16px both ways, desktop only ===== */
+@media (min-width:761px){
+ .grid{--rg:16px;gap:0 16px}
+ .card{flex-basis:calc(50% - 8px)}
+ .grid .vcard{flex-basis:calc(33.333% - 10.67px)}
+}
+
+/* ===== GLASS: phone spacing between the projects is also equal both ways (8px) ===== */
+@media (max-width:760px){
+ .grid{--rg:8px;gap:0 8px}
+ .card{flex-basis:calc(50% - 4px)}
+ .grid .vcard{flex-basis:calc(33.333% - 5.34px)}
+}
+
+/* ===== GLASS: "Tell me about your project" stays on ONE line on small phones (the text shrinks a little to fit; 390px and wider phones keep 32px) ===== */
+@media (max-width:760px){
+ .brief h2{white-space:nowrap;font-size:min(2rem,calc((100vw - 28px) * .088))}
+}
+
+/* ===== GLASS: every section headline has the same space beneath it (measured from the bottom of the letters to the top of what follows): desktop 40px, phone 16px ===== */
+@media (min-width:761px){
+ body #filters{margin-top:28.5px}
+ body #services h2{margin-bottom:28.5px}
+ body.aC .about h2,body .about h2{margin-bottom:28.5px}
+ body .brief h2{margin-bottom:22.9px}
+}
+@media (max-width:760px){
+ body #filters{margin-top:calc(.65rem + 1.5px)}
+ body #services h2{margin-bottom:calc(.9rem - 2.5px)}
+ body.aC .about h2,body .about h2{margin-bottom:calc(.9rem - 2.5px)}
+ body .brief h2{margin-bottom:calc(.9rem - 7.5px)}
+}
+
+/* ===== GLASS: footer copyright sits on the same line as the name, in the glass bar (desktop and phone) ===== */
+.fB .foot-in,.foot-in{align-items:baseline}
+/* desktop nav: short centred glass pill (Option A) */
+@media (min-width:761px){.top{font-size:16px;left:50%;right:auto;transform:translateX(-50%);width:56.25em;box-sizing:border-box;max-width:calc(100% - 2rem);gap:2em;padding:.7em 1.8em;top:.9em}
+ .top .brand{font-size:1.5em} .top nav{gap:1.75em} .top nav a{font-size:.8125em}}
+/* scales smoothly 1366 -> 1920, then keeps the exact same proportions on every bigger screen (reference: 2560 wide) */
+@media (min-width:2560px){.top{font-size:.625vw}}
+/* ===== GLASS: the whole site keeps exactly the same proportions on every desktop screen from 1920 up (reference: 2560 wide = 1rem is 16px).
+   1366 -> 1920 shrinks smoothly, laptops below 1366 stay as they are, phones are not touched ===== */
+@media (min-width:2560px){html{font-size:.625vw}}
+@media (min-width:761px){
+ .grid{--rg:1rem;gap:0 1rem}
+ .card{flex-basis:calc(50% - .5rem)}
+ .grid .vcard{flex-basis:calc(33.333% - .667rem)}
+ body #filters{margin-top:1.78125rem}
+ body #services h2{margin-bottom:1.78125rem}
+ body.aC .about h2,body .about h2{margin-bottom:1.78125rem}
+ body .brief h2{margin-bottom:1.43125rem}
+ .about{max-width:calc(56.25rem + 2*var(--pad));grid-template-columns:minmax(0,20rem) minmax(0,1fr)}
+ .aC .about .panel{grid-template-columns:minmax(0,20rem) minmax(0,1fr)}
+ .brief,.foot-in{max-width:56.25rem}
+ .ico{width:2.875rem;height:2.875rem}.ico svg{width:1.25rem;height:1.25rem}.ico.txt{border-radius:1.4375rem}
+ .mailsm svg{width:.9375rem;height:.9375rem}
+ body .fld input,body .fld select,body .fld textarea,body .ms,body .msbtn{font-size:.8125rem}
+ .msgh,.fld label.msopt.solo{font-size:.8333rem}
+ .mspanel{margin-top:.25rem}.msrow{gap:.375rem;padding:.375rem .375rem 0}.msbody{padding:.375rem .375rem 0}.msitems,.fld label.msopt.solo{margin-bottom:.375rem}
+ dialog{width:min(62.5rem,94vw)}
+ #info{width:min(40rem,92vw)}
+ #vc .vbar{height:.1875rem}#vc .vbar:hover{height:.3125rem}#vc .vvol input{height:.1875rem}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -464,7 +839,7 @@ window.addEventListener("load", function () {
 function track(name, params) { try { gtag("event", name, params || {}); } catch (_) {} }
 </script>
 </head>
-<body>
+<body class="aC bB fB">
 <header class="top">
   <a class="brand" href="#">Fady Khayat</a>
   <nav aria-label="Main">
@@ -491,11 +866,13 @@ function track(name, params) { try { gtag("event", name, params || {}); } catch 
     </div>
   </section>
 
+  <div class="workwrap">
   <section class="block" id="work">
     <div class="sub" style="padding:0"><h2>Work</h2></div>
   </section>
   <div class="filters" id="filters" role="group" aria-label="Filter work"></div>
   <div class="grid" id="grid"></div>
+  </div>
 
   <section class="block center" id="services">
     <h2>Services</h2>
@@ -503,14 +880,17 @@ function track(name, params) { try { gtag("event", name, params || {}); } catch 
     <p class="svc"><b>Virtual Reality</b><span>•</span><b>Architectural Visualization</b></p>
     <p class="svc"><b>Characters &amp; Environments</b><span>•</span><b>Animation &amp; Film</b></p>
     <p class="svc"><b>Design &amp; Post-Production</b></p>
+    <div class="svcCards"><div class="cd"><h3>Product CGI &amp; Animation</h3><p>Hero renders and short animations that make a product look launch-ready.</p></div><div class="cd"><h3>FOOH &amp; Visual Effects</h3><p>Giant, impossible objects placed into real streets, built to stop the scroll.</p></div><div class="cd"><h3>Virtual Reality</h3><p>Walkable tours and immersive spaces for venues, products and brands.</p></div><div class="cd"><h3>Architectural Visualization</h3><p>Photoreal stills and walkthroughs of spaces before they exist.</p></div><div class="cd"><h3>Characters &amp; Environments</h3><p>Original characters and worlds, modelled, lit and rendered end to end.</p></div><div class="cd"><h3>Animation &amp; Film</h3><p>Short cinematic pieces, from concept and previz to the final grade.</p></div><div class="cd"><h3>Design &amp; Post-Production</h3><p>Brand-aware design, compositing and grading to finish every project.</p></div></div>
   </section>
 
   <section class="block about" id="about">
     <h2>About me</h2>
-    <div class="tile" style="--img:url(images/fady.jpg)" role="img" aria-label="Portrait of Fady Khayat"></div>
-    <div>
-      <p>I’m a 3D Artist &amp; Creative Director. I help brands and agencies turn ideas, products and spaces into compelling 3D visuals, from photoreal CGI ads to navigable virtual tours built from floor plans. Before moving into 3D, I worked as a designer at M&amp;C Saatchi and built my own clothing brand, so I think about the idea and the message as much as the render.</p>
-      <p>I believe great CGI goes beyond aesthetics. It should serve a purpose and leave a lasting impression. I handle everything myself, from the first creative direction to the final grade, with clear communication and realistic timelines.</p>
+    <div class="panel">
+      <div class="tile" style="--img:url(images/fady.jpg)" role="img" aria-label="Portrait of Fady Khayat"></div>
+      <div class="txt">
+        <p>I’m a 3D Artist &amp; Creative Director. I help brands and agencies turn ideas, products and spaces into compelling 3D visuals, from photoreal CGI ads to navigable virtual tours built from floor plans. Before moving into 3D, I worked as a designer at M&amp;C Saatchi and built my own clothing brand, so I think about the idea and the message as much as the render.</p>
+        <p>I believe great CGI goes beyond aesthetics. It should serve a purpose and leave a lasting impression. I handle everything myself, from the first creative direction to the final grade, with clear communication and realistic timelines.</p>
+      </div>
     </div>
   </section>
 
@@ -556,9 +936,9 @@ function track(name, params) { try { gtag("event", name, params || {}); } catch 
   </div>
 </footer>
 
-<dialog id="dlg"><form method="dialog"><button aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><div id="vstage"><div id="vflash" aria-hidden="true"><svg class="f-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.5"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.5"/></svg><svg class="f-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.5-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg></div><button type="button" class="lbnav" id="vprev" style="display:none" aria-label="Previous video">‹</button><button type="button" class="lbnav" id="vnext" style="display:none" aria-label="Next video">›</button><div id="vcap" style="display:none"></div><iframe id="frame" title="Project video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><video id="vframe" controls playsinline preload="none" hidden></video><img id="vimg" alt="" hidden><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div><div id="vc" hidden><div class="vbar" id="vbar" role="slider" aria-label="Seek" tabindex="-1"><i id="vfill"></i></div><div class="vrow"><button type="button" id="vplay" aria-label="Play / pause"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg></span></button><div class="vvol"><button type="button" id="vmute" aria-label="Mute / unmute"><span class="i-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></span><span class="i-mut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg></span></button><input type="range" id="vvol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div><span id="vtime">0:00 / 0:00</span><span class="vsp"></span><button type="button" id="vtheater" aria-label="Theater mode (t)"><span class="i-th"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2.2"/><path d="M2.75 15.4h18.5M10.4 7.5l-3 2.4 3 2.4M13.6 7.5l3 2.4-3 2.4"/></svg></span><span class="i-dv"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2.2"/><path d="M2.75 15.4h18.5M7.4 7.5l3 2.4-3 2.4M16.6 7.5l-3 2.4 3 2.4"/></svg></span></button><button type="button" id="vfs" aria-label="Full screen (f)"><span class="i-fs"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11V3h-8l3.29 3.29-10 10L3 13v8h8l-3.29-3.29 10-10L21 11z"/></svg></span><span class="i-xfs"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3.41 16.71 8.7 20 12h-8V4l3.29 3.29L20.59 2 22 3.41zM3.41 22l5.29-5.29L12 20v-8H4l3.29 3.29L2 20.59 3.41 22z"/></svg></span></button></div></div></div></dialog>
+<dialog id="dlg"><form method="dialog"><button aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><div id="vstage"><div id="vflash" aria-hidden="true"><svg class="f-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.5"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.5"/></svg><svg class="f-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.5-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg></div><button type="button" class="lbnav" id="vprev" style="display:none" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button><button type="button" class="lbnav" id="vnext" style="display:none" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></button><div id="vcap" style="display:none"></div><iframe id="frame" title="Project video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><video id="vframe" controls playsinline preload="none" hidden></video><img id="vimg" alt="" hidden><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div><div id="vc" hidden><div class="vbar" id="vbar" role="slider" aria-label="Seek" tabindex="-1"><i id="vfill"></i></div><div class="vrow"><button type="button" id="vplay" aria-label="Play / pause"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg></span></button><div class="vvol"><button type="button" id="vmute" aria-label="Mute / unmute"><span class="i-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></span><span class="i-mut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg></span></button><input type="range" id="vvol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div><span id="vtime">0:00 / 0:00</span><span class="vsp"></span><button type="button" id="vtheater" aria-label="Theater mode (t)"><span class="i-th"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2.2"/><path d="M2.75 15.4h18.5M10.4 7.5l-3 2.4 3 2.4M13.6 7.5l3 2.4-3 2.4"/></svg></span><span class="i-dv"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2.2"/><path d="M2.75 15.4h18.5M7.4 7.5l3 2.4-3 2.4M16.6 7.5l-3 2.4 3 2.4"/></svg></span></button><button type="button" id="vfs" aria-label="Full screen (f)"><span class="i-fs"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11V3h-8l3.29 3.29-10 10L3 13v8h8l-3.29-3.29 10-10L21 11z"/></svg></span><span class="i-xfs"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3.41 16.71 8.7 20 12h-8V4l3.29 3.29L20.59 2 22 3.41zM3.41 22l5.29-5.29L12 20v-8H4l3.29 3.29L2 20.59 3.41 22z"/></svg></span></button></div></div></div></dialog>
 <dialog id="info"><form method="dialog"><button aria-label="Close details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><div class="infobody"><h3 id="infoT"></h3><div id="infoB"></div></div></dialog>
-<dialog id="lb"><div id="lstage"><form method="dialog"><button aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><button class="lbnav" id="prev" aria-label="Previous image">‹</button><button class="lbnav" id="next" aria-label="Next image">›</button><div id="lbwrap"><img id="lbimg" alt=""><button type="button" id="lfs" aria-label="Full screen (f)"><span class="i-fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11V3h-8l3.29 3.29-10 10L3 13v8h8l-3.29-3.29 10-10L21 11z"/></svg></span><span class="i-xfs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3.41 16.71 8.7 20 12h-8V4l3.29 3.29L20.59 2 22 3.41zM3.41 22l5.29-5.29L12 20v-8H4l3.29 3.29L2 20.59 3.41 22z"/></svg></span></button><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div></div><div id="lspin" aria-hidden="true"></div><div id="lcap" style="display:none"></div></div></dialog>
+<dialog id="lb"><div id="lstage"><form method="dialog"><button aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></form><button class="lbnav" id="prev" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button><button class="lbnav" id="next" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></button><div id="lbwrap"><img id="lbimg" alt=""><button type="button" id="lfs" aria-label="Full screen (f)"><span class="i-fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11V3h-8l3.29 3.29-10 10L3 13v8h8l-3.29-3.29 10-10L21 11z"/></svg></span><span class="i-xfs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3.41 16.71 8.7 20 12h-8V4l3.29 3.29L20.59 2 22 3.41zM3.41 22l5.29-5.29L12 20v-8H4l3.29 3.29L2 20.59 3.41 22z"/></svg></span></button><div class="dsc" hidden><div class="dpanel"><h3></h3><div class="dbody"></div></div><button type="button" class="dtog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button></div></div><div id="lspin" aria-hidden="true"></div><div id="lcap" style="display:none"></div></div></dialog>
 
 <script>
 /* ===== EDIT HERE ===== */
@@ -628,6 +1008,9 @@ $("#socials").innerHTML = ORDER.filter(n => urls[n]).map(n => {
   return `<li><a class="ico${ICONS[n] ? "" : " txt"}" href="${esc(urls[n])}"${ext} aria-label="${esc(n)}" title="${esc(n)}">${ICONS[n] ? svgOf(ICONS[n]) : esc(n)}</a></li>`;
 }).join("");
 
+// Grid tiles use small copies (images/thumbs/<same name>.jpg); the viewer still opens the full-size files.
+const THUMBS = new Set(["medieval-battle","f40","matrix-run","sci-fi-street","the-last-remnant","overgrown-can","nike","burger","obsbot-meet2","mercedes-snow","pinkberry-city-centre-zaitunay","pinkberry-jounieh"]);
+const thumbOf = u => { const m = /^images\/([^\/]+)\.jpg$/.exec(u || ""); return u; }; /* full images are used (no images/thumbs folder on the site) */
 if (SHOWREEL_FILE) { // silent looping showreel; the poster image shows until it plays
   const POSTER = "images/showreel-poster.jpg", POSTER_PHONE = "images/showreel-poster-phone.jpg";
   const reelMQ = window.matchMedia("(max-width:760px) and (orientation:portrait)"); // the vertical video is only for phones held upright; sideways they get the wide showreel
@@ -716,8 +1099,15 @@ function render(cat) {
     const ICO = {"Play video": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', "Open": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7C6.48 7 2 9.24 2 12c0 2.24 2.94 4.13 7 4.77V20l4-4-4-4v2.73c-3.15-.56-5-1.9-5-2.73 0-1.06 3.04-3 8-3s8 1.94 8 3c0 .73-1.46 1.89-4 2.53v2.05c3.53-.77 6-2.53 6-4.58 0-2.76-4.48-5-10-5z"/></svg>', "View": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C7 5 2.73 8.11 1 12.5 2.73 16.89 7 20 12 20s9.27-3.11 11-7.5C21.27 8.11 17 5 12 5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7.2a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z"/></svg>'};
     const pv = p.yt ? `<iframe class="pv" data-src="${esc(ytEmbed(p.yt))}" title="" tabindex="-1" aria-hidden="true" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : "";
     const pvv = p.pvmp4 ? `<video class="pvv" data-src="${esc(p.pvmp4)}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : "";
-    const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}${pvv}<img src="${esc(p.img)}" alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} loading="lazy" decoding="async"${p.yt ? ` data-fb="https://i.ytimg.com/vi/${esc(p.yt)}/hqdefault.jpg" onerror="if(this.dataset.fb&&!this.dataset.t){this.dataset.t=1;this.src=this.dataset.fb}else this.remove()"` : ` onerror="this.remove()"`}><span class="cta${ICO[cta] ? " ic" : ""}">${ICO[cta] || cta}</span>${p.full ? `<div class="ppan" aria-hidden="true">${p.full.split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("")}</div><button type="button" class="ptog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>` : ""}</div>`;
-    return brk + `<figure class="${cls}">${tile}<figcaption>${p.full ? `<h3>${esc(p.head || p.title)}</h3>` : `<h3>${esc(p.title)}</h3><span class="lab">${esc(p.cat)}</span><p>${esc(p.desc)}</p>`}</figcaption></figure>`;
+    const tile = `<div class="pic" role="button" tabindex="0" data-i="${i}" aria-label="${cta}: ${esc(p.title)}">${pv}${pvv}<img src="${esc(thumbOf(p.img))}"${thumbOf(p.img)!==p.img ? ` data-full="${esc(p.img)}"` : ""} alt="${esc(p.title + ", " + p.cat + " by Fady Khayat")}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} loading="lazy" decoding="async"${p.yt ? ` data-fb="https://i.ytimg.com/vi/${esc(p.yt)}/hqdefault.jpg" onerror="if(this.dataset.full&&!this.dataset.u){this.dataset.u=1;this.src=this.dataset.full}else if(this.dataset.fb&&!this.dataset.t){this.dataset.t=1;this.src=this.dataset.fb}else this.remove()"` : ` onerror="if(this.dataset.full&&!this.dataset.u){this.dataset.u=1;this.src=this.dataset.full}else this.remove()"`}>${(() => {
+      const ttl = p.full ? (p.head || p.title) : p.title;
+      const html = esc(ttl).replace(/\S*-\S*/g, w => '<span class="nw">' + w + '</span>');
+      const paras = p.full ? p.full.split("\n\n") : [p.cat, p.desc].filter(Boolean);
+      const arrow = paras.length ? '<button type="button" class="ptog" aria-expanded="false" aria-label="Show project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>' : "";
+      const sheet = paras.length ? '<div class="pwrap"><div class="ppan" aria-hidden="true">' + paras.map(t => "<p>" + esc(t) + "</p>").join("") + '</div></div>' : "";
+      return '<div class="pdock">' + arrow + '<div class="plate">' + sheet + '<div class="prow"><span class="ttl">' + html + '</span><span class="cta k-' + cta.split(" ")[0].toLowerCase() + (ICO[cta] ? " ic" : "") + '">' + (ICO[cta] || cta) + '</span></div></div></div>';
+    })()}</div>`;
+    return brk + `<figure class="${cls}">${tile}<figcaption><h3>${esc(p.full ? (p.head || p.title) : p.title)}</h3></figcaption></figure>`;
   }).join("");
   grid.querySelectorAll("iframe.pv").forEach(f => {
     f.addEventListener("load", () => {
@@ -943,7 +1333,9 @@ function fitPan(pic) { // shows the whole description; only if it can not fit ov
   ps.forEach(p => { p.style.display = ""; p.style.webkitLineClamp = ""; p.classList.remove("clamp", "ell"); });
   const cs = getComputedStyle(pn), lh = parseFloat(cs.lineHeight) || 14, padV = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
   const gap = parseFloat(getComputedStyle(ps[0]).marginBottom) || 0;
-  const avail = pic.clientHeight * (innerWidth <= 760 ? .7 : .75) - padV;
+  const row = pic.querySelector(".prow"), plate = pic.querySelector(".plate"), tg = pic.querySelector(".ptog"), pcs = getComputedStyle(plate), dock = pic.querySelector(".pdock");
+  const fixed = row.offsetHeight + parseFloat(pcs.paddingTop) + parseFloat(pcs.paddingBottom) + 2 + (tg ? tg.offsetHeight + 8 : 0) + parseFloat(getComputedStyle(dock).bottom) * 2;
+  const avail = Math.min(pic.clientHeight * (innerWidth <= 760 ? .7 : .75), pic.clientHeight - fixed) - padV;
   let used = 0;
   for (let i = 0; i < ps.length; i++) {
     const lines = Math.max(1, Math.round(ps[i].getBoundingClientRect().height / lh)), need = lines * lh + (i ? gap : 0);
