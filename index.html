@@ -867,7 +867,7 @@ function track(name, params) { try { gtag("event", name, params || {}); } catch 
   <section class="hero">
     <div class="stage">
       <div class="vid" id="reel"></div>
-      <span class="lab soon" id="soon">Showreel coming soon</span>
+      <span class="lab soon" id="soon" hidden></span>
       <div class="in">
         <h1 class="sr">Fady Khayat, 3D Artist and Creative Director</h1>
         <div class="btns">
@@ -1048,6 +1048,8 @@ if (SHOWREEL_FILE) { // silent looping showreel; the poster image shows until it
   const id = encodeURIComponent(SHOWREEL);
   $("#reel").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&cc_load_policy=0" title="Showreel" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>`;
   $("#soon").hidden = true;
+} else { // no showreel set yet: show the label (kept out of the page source so search engines never read it)
+  $("#soon").textContent = "Showreel coming soon"; $("#soon").hidden = false;
 }
 
 // Some phones (iPhone Low Power Mode) refuse autoplay until the visitor touches the screen. On the first touch, start everything silently.
