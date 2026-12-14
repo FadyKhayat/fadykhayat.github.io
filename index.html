@@ -793,6 +793,8 @@ body .fld select.ph,body .msbtn .ph{color:#8a8a90}
 @media (min-width:761px){
  #filters button,#services .svc b{box-sizing:border-box;height:3rem;padding:0 2em;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;letter-spacing:.12em;line-height:1.15;white-space:nowrap}
 }
+/* Services pills on desktop only: 20px text, 60px tall (the phone keeps the 9px / 31px pills) */
+@media (min-width:761px){#services .svc{flex-wrap:wrap}#services .svc b{font-size:1.25rem;height:3.75rem}}
 /* ===== PHONE: Work filters and Services pills use the same text size and pill height as the hero buttons (9px text, 31px tall); only the width follows the text ===== */
 @media (max-width:760px){
  #filters button,#services .svc b{box-sizing:border-box;height:31px;padding:0 .9em;display:inline-flex;align-items:center;justify-content:center;font-size:.56rem;letter-spacing:.06em;line-height:1.15;white-space:nowrap}
