@@ -725,14 +725,40 @@ body .fld select.ph,body .msbtn .ph{color:#8a8a90}
 }
 
 
-/* ===== GLASS: project grid side space taken from design-preview.html (content stops at 1620px wide and is centred); the cards themselves are unchanged ===== */
-.grid{max-width:calc(1620px + 2 * var(--pad));margin-left:auto;margin-right:auto}
+/* ===== GLASS: project grid scales with the screen: from 1920px up the margins are 15% of the width on each side, so the layout looks the same on 1920 / 4K / 5K; smaller screens (laptops) get smaller margins, down to the normal page padding ===== */
+.grid{max-width:none;padding-left:clamp(var(--pad),calc(48px + (100vw - 1440px) * .5),15vw);padding-right:clamp(var(--pad),calc(48px + (100vw - 1440px) * .5),15vw)}
 
 /* ===== GLASS: space between the projects, 16px both ways, desktop only ===== */
 @media (min-width:761px){
  .grid{--rg:16px;gap:0 16px}
  .card{flex-basis:calc(50% - 8px)}
  .grid .vcard{flex-basis:calc(33.333% - 10.67px)}
+}
+
+/* ===== GLASS: phone spacing between the projects is also equal both ways (8px) ===== */
+@media (max-width:760px){
+ .grid{--rg:8px;gap:0 8px}
+ .card{flex-basis:calc(50% - 4px)}
+ .grid .vcard{flex-basis:calc(33.333% - 5.34px)}
+}
+
+/* ===== GLASS: "Tell me about your project" stays on ONE line on small phones (the text shrinks a little to fit; 390px and wider phones keep 32px) ===== */
+@media (max-width:760px){
+ .brief h2{white-space:nowrap;font-size:min(2rem,calc((100vw - 28px) * .088))}
+}
+
+/* ===== GLASS: every section headline has the same space beneath it (measured from the bottom of the letters to the top of what follows): desktop 40px, phone 16px ===== */
+@media (min-width:761px){
+ body #filters{margin-top:28.5px}
+ body #services h2{margin-bottom:28.5px}
+ body.aC .about h2,body .about h2{margin-bottom:28.5px}
+ body .brief h2{margin-bottom:22.9px}
+}
+@media (max-width:760px){
+ body #filters{margin-top:calc(.65rem + 1.5px)}
+ body #services h2{margin-bottom:calc(.9rem - 2.5px)}
+ body.aC .about h2,body .about h2{margin-bottom:calc(.9rem - 2.5px)}
+ body .brief h2{margin-bottom:calc(.9rem - 7.5px)}
 }
 </style>
 <script type="application/ld+json">
