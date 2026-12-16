@@ -823,10 +823,10 @@ html{overflow-x:clip}
 #briefMsg.ok{animation:msgIn .6s cubic-bezier(.3,1.5,.4,1) both}
 @keyframes msgIn{0%{opacity:0;transform:translateY(.6rem) scale(.9)}100%{opacity:1;transform:none}}
 /* form errors: the field shakes hard and glows red */
-.fld.err input,.fld.err textarea,.fld.err .msbtn{border-color:#ff4d5e !important;box-shadow:0 0 0 3px rgba(255,77,94,.35),0 0 1.4rem rgba(255,77,94,.55) !important}
-.fld.err label{color:#ff8a95}
-.fld.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97) both}
-@keyframes shake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(7px)}30%,50%,70%{transform:translateX(-12px)}40%,60%{transform:translateX(12px)}}
+.fld.err input,.fld.err textarea,.fld.err .msbtn{border-color:rgba(255,110,120,.55) !important;box-shadow:0 0 0 2px rgba(255,110,120,.14),0 0 .8rem rgba(255,110,120,.18) !important}
+.fld.err label{color:rgba(255,170,178,.9)}
+.fld.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){
  .stage .btn::after,#bookBtn::after,#briefBtn::after{display:none}
  #briefBtn.sent,#briefForm.sentGlow,#briefMsg.ok,.fld.shake{animation:none}
@@ -1707,7 +1707,17 @@ try {
     var f=e.target.closest(".fld"); if(!f) return;
     f.classList.add("err"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
   },true);
-  form.addEventListener("input",function(e){ var f=e.target.closest(".fld"); if(f&&e.target.checkValidity&&e.target.checkValidity()) f.classList.remove("err"); });
+  /* while typing: never flag anything, only clear the red once the field is right (validity.valid does not fire "invalid") */
+  form.addEventListener("input",function(e){ var f=e.target.closest(".fld"); if(f&&e.target.validity&&e.target.validity.valid) f.classList.remove("err"); });
+  /* leaving the email field with a wrong address: show the red, no shake */
+  form.addEventListener("focusout",function(e){ var el=e.target; if(el.type==="email"&&el.value.trim()&&el.validity&&!el.validity.valid){ var f=el.closest(".fld"); f&&f.classList.add("err"); } });
+  /* Enter in a one-line field moves to the next field instead of sending the brief */
+  form.addEventListener("keydown",function(e){
+    var el=e.target; if(e.key!=="Enter"||el.tagName!=="INPUT"||el.type==="submit"||el.type==="button") return;
+    e.preventDefault();
+    var all=[].slice.call(form.querySelectorAll("input:not([type=hidden]):not([type=file]):not([disabled]),textarea,.msbtn")).filter(function(x){ return x.offsetParent!==null; });
+    var i=all.indexOf(el); if(i>-1&&all[i+1]) all[i+1].focus(); else el.blur();
+  });
   form.addEventListener("animationend",function(e){ if(e.animationName==="shake") e.target.classList.remove("shake"); });
 
   /* sending / sent states, watched on the button so the existing send code stays as it is */
