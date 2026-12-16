@@ -220,8 +220,8 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:.8125rem;letter-spac
 /* custom minimal player controls (desktop only; phones keep their native controls) */
 #dlg{outline:0}
 #vstage{position:relative;width:100%;height:100%}
-#vstage:fullscreen{width:100vw;height:100vh;background:#000}
-#vstage:-webkit-full-screen{width:100vw;height:100vh;background:#000}
+#vstage:fullscreen{width:100vw;height:100vh;height:100svh;background:#000}
+#vstage:-webkit-full-screen{width:100vw;height:100vh;height:100svh;background:#000}
 #vc{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .75rem .5rem;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;opacity:1;transition:opacity .25s}
 #dlg.idle #vc{opacity:0;pointer-events:none}
 #dlg.idle video{cursor:none}
@@ -249,7 +249,7 @@ dialog button{all:unset;cursor:pointer;color:#fff;font-size:.8125rem;letter-spac
 #vc svg.fl{transform:scaleX(-1);width:1.3rem;height:1.3rem}
 #vc svg.st{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #dlg.v #vtheater{display:none}
-#dlg.theater:not(.v){width:min(1700px,98vw,calc((100vh - 1.2rem) * 16 / 9))}
+#dlg.theater:not(.v){width:min(1700px,98vw,calc((100vh - 1.2rem) * 16 / 9));width:min(1700px,98vw,calc((100svh - 1.2rem) * 16 / 9))}
 #vc .vvol{display:flex;align-items:center}
 #vc .vvol input{width:0;opacity:0;margin:0;accent-color:#fff;height:3px;cursor:pointer;transition:width .18s,opacity .18s,margin .18s}
 #vc .vvol:hover input,#vc .vvol:focus-within input{width:4.2rem;opacity:1;margin:0 .45rem 0 .1rem}
@@ -278,14 +278,14 @@ dialog.v #vc{padding-top:1.6rem}
 #lbwrap .dsc .dtog{bottom:.05rem}
 @media (max-width:760px){
   .dsc{position:fixed;overflow:visible}
-  .dsc .dpanel{max-height:46vh;padding:1rem 1.1rem 3.2rem;transition:transform .3s ease}
+  .dsc .dpanel{max-height:46vh;max-height:46svh;padding:1rem 1.1rem 3.2rem;transition:transform .3s ease}
   .dsc .dpanel h3{font-size:.85rem}
   .dsc .dpanel p{font-size:.7rem;line-height:1.55}
   #dlg .dsc .dtog,#lbwrap .dsc .dtog{position:fixed;bottom:.3rem}
   .dsc .dtog svg{width:1.4rem;height:1.4rem}
 }
 #info{width:min(640px,92vw);aspect-ratio:auto;background:var(--bg);color:var(--text);border:1px solid var(--line)}
-#info .infobody{max-height:78vh;overflow:auto;padding:2rem 1.75rem}
+#info .infobody{max-height:78vh;max-height:78svh;overflow:auto;padding:2rem 1.75rem}
 #info h3{margin:0 0 1rem;font-size:1.15rem;line-height:1.3}
 #info .lab{display:block;margin-bottom:1.25rem;color:var(--muted)}
 #info p{margin:0 0 1rem;color:var(--muted);font-size:.95rem;line-height:1.6}
@@ -293,19 +293,19 @@ dialog.v #vc{padding-top:1.6rem}
 .rm{all:unset;cursor:pointer;display:inline-block;margin:.7rem .45rem 0;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .2s}
 .rm:hover,.rm:active{color:#fff}
 .rm:focus-visible{color:#fff;outline:2px solid var(--text);outline-offset:3px}
-dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
+dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));height:min(88svh,calc(94vw*16/9));aspect-ratio:9/16}
 #lb{width:auto;max-width:96vw;aspect-ratio:auto;background:transparent;overflow:visible}
-#lb img{display:block;max-width:94vw;max-height:78vh;margin:0 auto;object-fit:contain;transition:opacity .2s}
+#lb img{display:block;max-width:94vw;max-height:78vh;max-height:78svh;margin:0 auto;object-fit:contain;transition:opacity .2s}
 #lb{touch-action:pan-y pinch-zoom}
 #lspin{display:none;opacity:0;position:fixed;z-index:4;top:50%;left:50%;width:2.1rem;height:2.1rem;margin:-1.05rem 0 0 -1.05rem;box-sizing:border-box;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;pointer-events:none}
 #lb.loading #lspin{display:block;animation:lspin .9s linear infinite,lshow .01s linear .35s forwards} /* the circle appears only if an image takes longer than about a third of a second */
 @keyframes lshow{to{opacity:1}}
 #lb.fresh img{opacity:0}
 #lstage{position:relative}
-#lstage:fullscreen{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;background:#000}
-#lstage:-webkit-full-screen{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;background:#000}
+#lstage:fullscreen{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;height:100svh;background:#000}
+#lstage:-webkit-full-screen{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;height:100svh;background:#000}
 #lb.fs{max-width:100vw}
-#lb.fs img{max-width:100vw;max-height:100vh;max-height:100dvh}
+#lb.fs img{max-width:100vw;max-height:100vh;max-height:100svh;max-height:100svh}
 #lfs{position:absolute;right:.5rem;bottom:.5rem;z-index:4;display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;border-radius:50%;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));transition:background .2s}
 #lfs:hover{background:rgba(255,255,255,.16)}
 #lfs svg{width:1.3rem;height:1.3rem;fill:currentColor;display:block;transform:scaleX(-1)}
@@ -329,7 +329,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .brand{font-size:1.05rem}
 .top nav{gap:.7rem}
 .top nav a{font-size:.6rem;letter-spacing:.06em}
-.stage{height:100vh;height:100svh}
+.stage{height:100vh;height:100svh;height:100svh}
 .stage .in{padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))}
 .stage .soon{top:3rem;right:.85rem;font-size:.55rem}
 .btns{gap:.35rem}
@@ -374,7 +374,7 @@ dialog.v{width:auto;height:min(88vh,calc(94vw*16/9));aspect-ratio:9/16}
 .fld select option{color:var(--text);background:#111114}
 .msbtn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .msbtn.err{border-color:#c0504d}
-.mspanel{position:absolute;z-index:20;left:0;right:0;top:auto;margin-top:4px;max-height:min(26rem,65vh);overflow:auto;background:#111114;border:1px solid var(--text);padding:0 0 .2rem}
+.mspanel{position:absolute;z-index:20;left:0;right:0;top:auto;margin-top:4px;max-height:min(26rem,65vh);max-height:min(26rem,65svh);overflow:auto;background:#111114;border:1px solid var(--text);padding:0 0 .2rem}
 .mspanel[hidden]{display:none}
 .msrow{display:grid;gap:6px;padding:6px 6px 0}
 .msrow.two{grid-template-columns:1fr 1fr}
@@ -541,7 +541,7 @@ dialog form button:hover::before,dialog form button:focus-visible::before,dialog
 #lbwrap .dsc .dtog{bottom:.25rem}
 #lbwrap .dsc.open .dtog{bottom:.85rem}
 @media (max-width:760px){
-  .dsc .dpanel{left:.4rem;right:.4rem;bottom:.4rem;border-radius:1.1rem;padding:.9rem 1rem 3.1rem;max-height:46vh}
+  .dsc .dpanel{left:.4rem;right:.4rem;bottom:.4rem;border-radius:1.1rem;padding:.9rem 1rem 3.1rem;max-height:46vh;max-height:46svh}
   #dlg .dsc.open .dtog,#lbwrap .dsc.open .dtog{bottom:.6rem}
 }
 
@@ -803,6 +803,34 @@ body .fld select.ph,body .msbtn .ph{color:#8a8a90}
 .bopt i{display:none}
 #bsPanel{max-height:none;overflow:visible}
 .msgh.bopt[aria-selected=true]{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
+
+/* ===== UX pass (Dec 16) ===== */
+html{overflow-x:clip}
+/* light sweep on the call-to-action buttons */
+.stage .btn,#bookBtn,#briefBtn{position:relative;overflow:hidden;isolation:isolate}
+.stage .btn::after,#bookBtn::after,#briefBtn::after{content:"";position:absolute;top:-2px;bottom:-2px;left:0;width:60%;pointer-events:none;border-radius:inherit;background:linear-gradient(105deg,rgba(0,0,0,0) 10%,rgba(30,30,38,.35) 34%,rgba(255,255,255,1) 47%,rgba(255,255,255,1) 53%,rgba(30,30,38,.35) 66%,rgba(0,0,0,0) 90%);transform:translateX(-180%) skewX(-12deg);will-change:transform}
+.stage .btn:hover::after,#bookBtn:hover::after,#briefBtn:hover::after,.stage .btn:focus-visible::after,#bookBtn:focus-visible::after,#briefBtn:focus-visible::after,.stage .btn.tap::after,#bookBtn.tap::after,#briefBtn.tap::after{transform:translateX(260%) skewX(-12deg);transition:transform .9s cubic-bezier(.45,0,.25,1)}
+#briefBtn.sending::after{animation:sweep 1s linear infinite;transition:none}
+@keyframes sweep{from{transform:translateX(-180%) skewX(-12deg)}to{transform:translateX(260%) skewX(-12deg)}}
+#briefBtn.sending{cursor:progress}
+/* brief sent: the button pops into a check and the panel pulses */
+#briefBtn.sent{animation:sentPop .7s cubic-bezier(.3,1.6,.4,1) both}
+@keyframes sentPop{0%{transform:scale(1)}30%{transform:scale(.94)}62%{transform:scale(1.10)}82%{transform:scale(.99)}100%{transform:scale(1)}}
+#briefForm{position:relative}
+#briefForm::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 2.5rem rgba(255,255,255,.45);opacity:0}
+#briefForm.sentGlow::after{animation:sentGlow 1.2s cubic-bezier(.2,.7,.3,1) both}
+@keyframes sentGlow{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+#briefMsg.ok{animation:msgIn .6s cubic-bezier(.3,1.5,.4,1) both}
+@keyframes msgIn{0%{opacity:0;transform:translateY(.6rem) scale(.9)}100%{opacity:1;transform:none}}
+/* form errors: the field shakes hard and glows red */
+.fld.err input,.fld.err textarea,.fld.err .msbtn{border-color:#ff4d5e !important;box-shadow:0 0 0 3px rgba(255,77,94,.35),0 0 1.4rem rgba(255,77,94,.55) !important}
+.fld.err label{color:#ff8a95}
+.fld.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(7px)}30%,50%,70%{transform:translateX(-12px)}40%,60%{transform:translateX(12px)}}
+@media (prefers-reduced-motion:reduce){
+ .stage .btn::after,#bookBtn::after,#briefBtn::after{display:none}
+ #briefBtn.sent,#briefForm.sentGlow,#briefMsg.ok,.fld.shake{animation:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1661,6 +1689,93 @@ try {
   });
   document.head.appendChild(ld);
 } catch (_) {}
+</script>
+
+<script>
+/* ===== UX pass (Dec 16): tap sweep, form feedback, clean deadline ===== */
+(function(){
+  /* tap: play the light sweep on touch, where hover never fires */
+  document.querySelectorAll(".stage .btn,#bookBtn,#briefBtn").forEach(function(b){
+    b.addEventListener("pointerdown",function(){ b.classList.remove("tap"); void b.offsetWidth; b.classList.add("tap"); setTimeout(function(){ b.classList.remove("tap"); },950); },{passive:true});
+  });
+
+  var form=document.getElementById("briefForm"), btn=document.getElementById("briefBtn"), msg=document.getElementById("briefMsg");
+  if(!form||!btn) return;
+
+  /* errors: every invalid field shakes and glows red; the first one gets focus */
+  form.addEventListener("invalid",function(e){
+    var f=e.target.closest(".fld"); if(!f) return;
+    f.classList.add("err"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+  },true);
+  form.addEventListener("input",function(e){ var f=e.target.closest(".fld"); if(f&&e.target.checkValidity&&e.target.checkValidity()) f.classList.remove("err"); });
+  form.addEventListener("animationend",function(e){ if(e.animationName==="shake") e.target.classList.remove("shake"); });
+
+  /* sending / sent states, watched on the button so the existing send code stays as it is */
+  var label="Send brief";
+  new MutationObserver(function(){
+    var t=btn.textContent.trim();
+    if(t==="Sending…"){ btn.classList.add("sending"); }
+    else if(t===label && btn.classList.contains("sending")){
+      btn.classList.remove("sending");
+      var ok=/on its way/.test(msg.textContent);
+      if(ok){
+        btn.textContent="Sent ✓"; btn.classList.add("sent"); form.classList.remove("sentGlow"); void form.offsetWidth; form.classList.add("sentGlow"); msg.classList.add("ok");
+        btn.disabled=true;
+        setTimeout(function(){ btn.classList.remove("sent"); form.classList.remove("sentGlow"); btn.textContent=label; btn.disabled=false; },3200);
+      }
+    }
+  }).observe(btn,{childList:true,characterData:true,subtree:true});
+  form.addEventListener("submit",function(){ msg.classList.remove("ok"); form.querySelectorAll(".fld.err").forEach(function(f){ f.classList.remove("err"); }); dl&&(dl.value=cleanDate(dl.value)); },true);
+
+  /* deadline: accept messy input, give back a clean date */
+  var dl=document.getElementById("f-dl");
+  var MON=["january","february","march","april","may","june","july","august","september","october","november","december"];
+  var DAY=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+  var NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,couple:2,few:3};
+  function mon(s){ s=s.toLowerCase().replace(/\.$/,""); if(s.length<3) return -1; for(var i=0;i<12;i++){ if(MON[i].indexOf(s)===0||(s==="sept"&&i===8)) return i; } return -1; }
+  function fmt(d){ return d.getDate()+" "+MON[d.getMonth()].charAt(0).toUpperCase()+MON[d.getMonth()].slice(1)+" "+d.getFullYear(); }
+  function today(){ var n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+  function make(y,m,d){ var x=new Date(y,m,d); return (x.getMonth()===m&&x.getDate()===d)?x:null; }
+  function future(m,d,y){ var t=today(); if(y!=null) return make(y,m,d); var x=make(t.getFullYear(),m,d); if(x&&x<t) x=make(t.getFullYear()+1,m,d); return x; }
+  function yr(y){ if(y==null||y==="") return null; y=+y; return y<100?2000+y:y; }
+  function cleanDate(raw){
+    var s=String(raw||"").replace(/\s+/g," ").trim(); if(!s) return "";
+    var l=s.toLowerCase().replace(/[,]/g," ").replace(/\s+/g," ").trim(), t=today(), m, x;
+    if(/^(asap|a\.s\.a\.p\.?|as soon as possible|urgent|urgently|right away|immediately)$/.test(l)) return "As soon as possible";
+    if(/^(flexible|no rush|no deadline|whenever|open|tbd|not sure)$/.test(l)) return "Flexible";
+    if(l==="today") return "Today ("+fmt(t)+")";
+    if(l==="tomorrow"||l==="tmrw"||l==="tmr") { x=new Date(t); x.setDate(x.getDate()+1); return "Tomorrow ("+fmt(x)+")"; }
+    if((m=l.match(/^(?:in |within )?(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|couple|few)(?: of)? ?(d|days?|w|wks?|weeks?|m|mos?|mths?|months?)$/))){
+      var n=/^\d+$/.test(m[1])?+m[1]:NUM[m[1]], u=m[2].charAt(0), name; x=new Date(t);
+      if(u==="d"){ x.setDate(x.getDate()+n); name=n===1?"day":"days"; }
+      else if(u==="w"){ x.setDate(x.getDate()+7*n); name=n===1?"week":"weeks"; }
+      else { x.setMonth(x.getMonth()+n); name=n===1?"month":"months"; }
+      return n+" "+name+" (by "+fmt(x)+")";
+    }
+    if((m=l.match(/^next (week|month)$/))){ x=new Date(t); if(m[1]==="week") x.setDate(x.getDate()+7); else x.setMonth(x.getMonth()+1); return "1 "+m[1]+" (by "+fmt(x)+")"; }
+    if((m=l.match(/^(?:this |next |on )?(sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)[a-z]*$/))){
+      var wd=-1; for(var i=0;i<7;i++){ if(DAY[i].indexOf(m[1])===0) wd=i; }
+      x=new Date(t); var add=(wd-x.getDay()+7)%7||7; x.setDate(x.getDate()+add); return fmt(x);
+    }
+    if((m=l.match(/^(end|mid|middle|start|beginning|early|late)(?: of)? ([a-z.]+)(?: (\d{2,4}))?$/))&&mon(m[2])>=0){
+      var mi=mon(m[2]), y=yr(m[3]), y0=y!=null?y:t.getFullYear(), day=/^(end|late)$/.test(m[1])?new Date(y0,mi+1,0).getDate():/^(mid|middle)$/.test(m[1])?15:1;
+      x=future(mi,day,y); if(y==null&&x&&x<t) x=null; if(x) return fmt(x);
+    }
+    if((m=l.match(/^end of (the )?month$/))){ x=new Date(t.getFullYear(),t.getMonth()+1,0); return fmt(x); }
+    if((m=l.match(/^(\d{4})[\/.\- ](\d{1,2})[\/.\- ](\d{1,2})$/))){ x=make(+m[1],+m[2]-1,+m[3]); if(x) return fmt(x); }
+    if((m=l.match(/^(\d{1,2})[\/.\- ](\d{1,2})(?:[\/.\- ](\d{2}|\d{4}))?$/))){
+      var a=+m[1], b=+m[2], d, mo; if(a>12&&b<=12){ d=a; mo=b; } else if(b>12&&a<=12){ d=b; mo=a; } else { d=a; mo=b; }
+      x=future(mo-1,d,yr(m[3])); if(x) return fmt(x);
+    }
+    l=l.replace(/(\d)(st|nd|rd|th)\b/g,"$1").replace(/\bof\b/g," ").replace(/\s+/g," ").trim();
+    if((m=l.match(/^(\d{1,2}) ([a-z.]+)(?: (\d{2,4}))?$/))&&mon(m[2])>=0){ x=future(mon(m[2]),+m[1],yr(m[3])); if(x) return fmt(x); }
+    if((m=l.match(/^([a-z.]+) (\d{1,2})(?: (\d{2,4}))?$/))&&mon(m[1])>=0){ x=future(mon(m[1]),+m[2],yr(m[3])); if(x) return fmt(x); }
+    if((m=l.match(/^([a-z.]+)(?: (\d{4}))?$/))&&mon(m[1])>=0){ var mi2=mon(m[1]), y2=yr(m[2]); if(y2==null){ y2=t.getFullYear(); if(mi2<t.getMonth()) y2++; } var nm=MON[mi2]; return nm.charAt(0).toUpperCase()+nm.slice(1)+" "+y2; }
+    return s.charAt(0).toUpperCase()+s.slice(1);
+  }
+  window.__cleanDate=cleanDate;
+  if(dl){ dl.addEventListener("blur",function(){ dl.value=cleanDate(dl.value); }); }
+})();
 </script>
 </body>
 </html>
